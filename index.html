@@ -134,7 +134,7 @@ main{padding:24px 0 48px}
 <div class="box"><h3>Relatórios por mês de vencimento</h3><p class="sub">Não entregues · vermelho = já vencidos · clique para ver na agenda</p><div class="cols" id="cV"></div><div class="xl" id="xV"></div></div>
 <div class="box"><h3>Por compromisso</h3><p class="sub">Processos no filtro atual</p><div id="cC"></div></div>
 <div class="box"><h3>Por órgão</h3><p class="sub">Processos no filtro atual</p><div id="cO"></div></div>
-<div class="box wide"><h3>Área e mudas dos compromissos em andamento</h3><p class="sub">Soma por unidade dos processos com situação Em andamento</p><div id="cA"></div></div>
+<div class="box wide"><h3>Área em recuperação por unidade</h3><p class="sub">Reflorestamento e regeneração natural com situação Em andamento (aceiros e autorizações não entram na soma)</p><div id="cA"></div></div>
 </div>
 </section>
 
@@ -288,11 +288,11 @@ const relOf=L=>{const ids=new Set(L.map(x=>x.id));return R.filter(r=>ids.has(r.p
 
 function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento');
  const late=RR.filter(r=>!r.ok&&r.prev&&r.prev<TODAY),n60=RR.filter(r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60));
- const area=and.reduce((a,x)=>a+(+x.area||0),0),mud=and.reduce((a,x)=>a+(+x.mudas||0),0);
+ const rec=and.filter(x=>/reflorest|regenera/i.test(x.c)),area=rec.reduce((a,x)=>a+(+x.area||0),0),mud=rec.reduce((a,x)=>a+(+x.mudas||0),0);
  document.getElementById('vt').textContent=`${and.length} processos em andamento, ${late.length} relatórios atrasados`;
  document.getElementById('vs').textContent=late.length?'Os atrasados vindos da planilha precisam ser confirmados pela equipe: se já foram entregues, informe a data e o protocolo na lista de relatórios.':'Nenhum relatório atrasado no filtro atual.';
  const by=a=>['JB','PB','PI'].map(u=>[u,a.filter(x=>(x.u||PM[x.pid]?.u)===u).length]).filter(x=>x[1]).map(x=>x.join(' ')).join(' · ');
- document.getElementById('kp').innerHTML=[['k1',and.length,'Processos em andamento',by(and),'s','Em andamento'],['k2',late.length,'Relatórios atrasados',by(late),'#a','late'],['k3',n60.length,'Relatórios vencem em 60 dias',by(n60),'#a','60'],['k4',nf(area,1)+' ha','Área em recuperação',nf(mud)+' mudas nos compromissos em andamento','s','Em andamento']]
+ document.getElementById('kp').innerHTML=[['k1',and.length,'Processos em andamento',by(and),'s','Em andamento'],['k2',late.length,'Relatórios atrasados',by(late),'#a','late'],['k3',n60.length,'Relatórios vencem em 60 dias',by(n60),'#a','60'],['k4',nf(area,1)+' ha','Área em recuperação',nf(mud)+' mudas · '+rec.length+' processos de reflorestamento e regeneração','s','Em andamento']]
   .map(([c,n,t,s,k,v])=>`<button class="k ${c}" data-kk="${k}" data-kv="${esc(v)}"><b>${n}</b><span>${t}</span><small>${s||'—'}</small></button>`).join('');
  document.getElementById('lgS').innerHTML=SIT.filter(Boolean).map(s=>`<span style="--c:${SC[s][0]}">${s}</span>`).join('')+'<span style="--c:#e6f2dc">Sem situação</span>';
  const us=['JB','PB','PI'].filter(u=>L.some(x=>x.u===u)),top=Math.max(1,...us.map(u=>L.filter(x=>x.u===u).length));
@@ -302,8 +302,8 @@ function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento'
  document.getElementById('cV').innerHTML=ks.map((m,i)=>`<button class="${m==='atr'?'late':''}" data-b="${m==='atr'?'late':'m'+m}" title="${m==='atr'?'Vencidos antes deste mês':ymLab(m)}: ${cnt[i]}"><em>${cnt[i]||''}</em><i style="height:${cnt[i]/mx*100}%"></i></button>`).join('');
  document.getElementById('xV').innerHTML=ks.map(m=>`<span>${m==='atr'?'antes':ymLab(m)}</span>`).join('');
  bars('cC','c',L,{max:10});bars('cO','o',L);
- const ua=['JB','PB','PI'].map(u=>{const a=and.filter(x=>x.u===u);return [u,a.reduce((s,x)=>s+(+x.area||0),0),a.reduce((s,x)=>s+(+x.mudas||0),0),a.length]}).filter(x=>x[3]);const ta=Math.max(1,...ua.map(x=>x[1]));
- document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} processos</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum processo em andamento no filtro atual.</p>'}
+ const ua=['JB','PB','PI'].map(u=>{const a=rec.filter(x=>x.u===u);return [u,a.reduce((s,x)=>s+(+x.area||0),0),a.reduce((s,x)=>s+(+x.mudas||0),0),a.length]}).filter(x=>x[3]);const ta=Math.max(1,...ua.map(x=>x[1]));
+ document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} processos</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum reflorestamento ou regeneração em andamento no filtro atual.</p>'}
 document.getElementById('kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;if(b.dataset.kk==='#a'){st.bk=b.dataset.kv;location.hash='agenda'}else toggle(b.dataset.kk,b.dataset.kv)});
 document.getElementById('cV').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;location.hash='agenda'}});
 
