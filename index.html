@@ -46,11 +46,11 @@ h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
 .hb h1 span{color:var(--l)}
 .hb p{margin:0;opacity:.9;max-width:52ch;font-size:15px}
 .hb .art{position:relative;min-height:220px}
-.tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 24px 22px}
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 24px 22px}
 .tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#1b2b25;border:3px solid transparent;text-align:center;padding:4px}
-.tabs a:nth-child(1){background:var(--l)}.tabs a:nth-child(2){background:var(--o)}.tabs a:nth-child(3){background:#fff}.tabs a:nth-child(4){background:var(--r);color:#fff}
+.tabs a:nth-child(1){background:var(--l)}.tabs a:nth-child(2){background:var(--o)}.tabs a:nth-child(3){background:#fff}.tabs a:nth-child(4){background:var(--r);color:#fff}.tabs a:nth-child(5){background:#e6f2dc}
 .tabs a[aria-current]{border-color:#fff;box-shadow:inset 0 -5px 0 #1b2b25}
-@media(max-width:760px){.hb{grid-template-columns:1fr}.hb .art{display:none}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 16px}.hb .t{padding:22px 20px}}
+@media(max-width:760px){.hb{grid-template-columns:1fr}.hb .art{display:none}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 16px}.tabs a:nth-child(5){grid-column:1/-1}.hb .t{padding:22px 20px}}
 </style>
 <header class="hero wrap"><div class="hb">
 <div class="t"><span class="pill">SSMA - MEIO AMBIENTE</span>
@@ -65,7 +65,7 @@ h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
 <rect x="212" y="140" width="18" height="16" fill="#FDB952" stroke="#07583C" stroke-width="2"/>
 <path d="M60 240c0-60 10-100 30-130M90 110c-14-4-24 2-30 14 14 2 24-4 30-14zM74 170c-14-6-26 0-32 12 14 4 26-2 32-12zM340 240c0-50-8-86-24-112M316 128c12-6 24-2 30 10-12 4-24 0-30-10zM330 180c12-6 24 0 28 12-12 2-22-2-28-12z" stroke="#B3DD64" stroke-width="3" fill="none"/>
 </svg></div>
-<nav class="tabs" id="tabs"><a href="#visao">Visão geral</a><a href="#agenda">Agenda de entregas</a><a href="#propriedades">Por propriedade</a><a href="#lista">Lista completa</a></nav>
+<nav class="tabs" id="tabs"><a href="#visao">Visão geral</a><a href="#destaques">Destaques do mês</a><a href="#agenda">Agenda de entregas</a><a href="#propriedades">Por propriedade</a><a href="#lista">Lista completa</a></nav>
 </div></header>
 
 <style>
@@ -146,6 +146,37 @@ main{padding:24px 0 48px}
 @media(max-width:900px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.mh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.mh button,.mh select{height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:600;border-radius:2px;cursor:pointer}
+.mh select{font-size:16px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-bottom:20px}
+.bn{background:#FDB952;color:#2b1f00;padding:22px;border-radius:2px}
+.bn b{font-size:64px;font-weight:800;line-height:1;display:block}.bn span{font-weight:700;font-size:17px}.bn small{display:block;margin-top:10px;font-size:13px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.mini a{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);padding:12px 14px;text-decoration:none;color:var(--ink);border-radius:2px}
+.mini a b{display:block;font-size:28px;font-weight:800;line-height:1.1}.mini a span{font-size:13px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--g);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:2px}
+.cd .tp{font-size:12px;font-weight:700;color:var(--g);background:var(--pale);align-self:flex-start;padding:2px 10px;border-radius:99px}
+:root[data-theme=dark] .cd .tp{color:var(--l)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cd .tp{color:var(--l)}}
+.cd h4{margin:2px 0;font-size:16px;line-height:1.3}
+.cd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:4px 0 0;font-size:13px}.cd dt{color:var(--mut)}.cd dd{margin:0;overflow-wrap:anywhere}
+.cd a{font-weight:600;font-size:13px;margin-top:auto;padding-top:6px}
+@media(max-width:760px){.big{grid-template-columns:1fr}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-destaques">
+<div class="mh"><button id="mp" aria-label="Mês anterior">‹</button><select id="ms" aria-label="Mês"></select><button id="mn" aria-label="Próximo mês">›</button></div>
+<div class="big"><div class="bn" id="bn"></div><div class="box"><h3>Prazos do mês por órgão</h3><p class="sub">Relatórios com data prevista no mês escolhido</p><div id="cMo"></div></div></div>
+<div class="mini" id="mini"></div>
+<h3 class="sec" id="dPz">Relatórios com prazo no mês</h3><div id="tDz"></div>
+<h3 class="sec" id="dEn">Relatórios entregues no mês</h3><div class="cards" id="cdE"></div>
+<h3 class="sec" id="dTc">TCRAs firmados no mês</h3><div class="cards" id="cdT"></div>
+<h3 class="sec" id="dNo">Notificações recebidas no mês</h3><div id="tNo"></div>
+<h3 class="sec" id="dAi">Novos autos (AIA) no mês</h3><div id="tAi"></div>
+</section>
+
 <section class="view" id="v-agenda">
 <h2>Agenda de entregas</h2><p class="sub">Relatórios anuais e respostas a notificações. Use <b>Gerar relatório</b> para baixar o rascunho em Word já preenchido.</p>
 <div class="bk" id="bk"></div>
@@ -306,6 +337,47 @@ function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento'
  document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} processos</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum reflorestamento ou regeneração em andamento no filtro atual.</p>'}
 document.getElementById('kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;if(b.dataset.kk==='#a'){st.bk=b.dataset.kv;location.hash='agenda'}else toggle(b.dataset.kk,b.dataset.kv)});
 document.getElementById('cV').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;location.hash='agenda'}});
+
+/* ===== destaques do mês ===== */
+const curYM=TODAY.slice(0,7),ym=s=>s?s.slice(0,7):'';
+const MNL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ymL=m=>MNL[+m.slice(5,7)-1]+' de '+m.slice(0,4);
+const UCOR=u=>u==='JB'?'#07583C':u==='PB'?'#B3DD64':'#FDB952';
+function procTable(list,dk,dl){if(!list.length)return '<div class="empty">Nada neste mês com os filtros atuais.</div>';
+ return `<div class="scroll"><table class="stack"><thead><tr><th>AIA</th><th>Unid.</th><th>Propriedade</th><th>Órgão</th><th>${dl}</th><th>Detalhe</th><th>Situação</th><th>Responsável</th></tr></thead><tbody>${list.map(x=>`<tr><td><a href="${PURL(x.id)}" target="_blank" rel="noopener"><b>${esc(x.aia)}</b></a>${x.proc&&x.proc!==x.aia?'<br><small class="cnt">'+esc(x.proc)+'</small>':''}</td><td>${esc(x.u)}</td><td>${esc(x.prop)}</td><td>${esc(x.o)}</td><td>${br(x[dk])}</td><td>${dk==='dnot'?esc(x.notif||'—')+(x.pnot?'<br><small class="'+(x.pnot<TODAY?'al':'cnt')+'">Prazo de resposta: '+br(x.pnot)+'</small>':''):esc(x.desc||x.art||'—')}</td><td>${stB(x.s)}</td><td>${esc(x.p||'—')}</td></tr>`).join('')}</tbody></table></div>`}
+function destaques(){const L=rows(),RR=relOf(L);
+ const ms=document.getElementById('ms'),opts=[];for(let i=12;i>=-35;i--)opts.push(shiftYM(curYM,i));
+ if(!st.mes||!opts.includes(st.mes))st.mes=curYM;
+ ms.innerHTML=opts.map(m=>`<option value="${m}" ${m===st.mes?'selected':''}>${ymL(m)}${m===curYM?' (mês atual)':''} – ${RR.filter(r=>ym(r.prev)===m).length} prazos</option>`).join('');
+ const M=st.mes,Z=RR.filter(r=>ym(r.prev)===M).sort((a,b)=>a.prev.localeCompare(b.prev));
+ const ok=Z.filter(r=>r.ok).length,pend=Z.length-ok,lt=Z.filter(r=>!r.ok&&r.prev<TODAY).length;
+ const prevN=RR.filter(r=>ym(r.prev)===shiftYM(M,-1)).length,d=Z.length-prevN;
+ const futuro=M>curYM;
+ document.getElementById('bn').innerHTML=`<b>${Z.length}</b><span>${Z.length===1?'relatório com prazo':'relatórios com prazo'} em ${ymL(M)}</span><small>${ok} entregue${ok===1?'':'s'} · ${pend} pendente${pend===1?'':'s'}${lt?' · <b style="font-size:13px;display:inline">'+lt+' atrasado'+(lt===1?'':'s')+'</b>':''}<br>${prevN} em ${ymL(shiftYM(M,-1))} (${d>0?'+':''}${d})<br>${['JB','PB','PI'].map(u=>u+' '+Z.filter(r=>PM[r.pid]?.u===u).length).join(' · ')}</small>`;
+ bars('cMo','o',Z.map(r=>PM[r.pid]),{color:'#FDB952'});
+ const E=RR.filter(r=>ym(r.ent)===M).sort((a,b)=>b.ent.localeCompare(a.ent));
+ const T=L.filter(x=>ym(x.dtcra)===M).sort((a,b)=>b.dtcra.localeCompare(a.dtcra));
+ const N=L.filter(x=>ym(x.dnot)===M).sort((a,b)=>b.dnot.localeCompare(a.dnot));
+ const A=L.filter(x=>ym(x.dproc)===M).sort((a,b)=>b.dproc.localeCompare(a.dproc));
+ document.getElementById('mini').innerHTML=[['#dPz','#FDB952',Z.length,futuro?'Prazos no mês':'Prazos no mês'],['#dEn','#07583C',E.length,'Entregues no mês'],['#dTc','#B3DD64',T.length,'TCRAs firmados'],['#dNo','#DF4636',N.length,'Notificações recebidas']].map(([h,c,n,l])=>`<a href="${h}" style="--c:${c}" data-go="${h}"><b>${n}</b><span>${l}</span></a>`).join('');
+ document.getElementById('dPz').textContent=`Relatórios com prazo em ${ymL(M)} (${Z.length})`;
+ document.getElementById('tDz').innerHTML=Z.length?relTable(Z):'<div class="empty">Nenhum relatório com prazo neste mês com os filtros atuais.</div>';
+ document.getElementById('dEn').textContent=`Relatórios entregues em ${ymL(M)} (${E.length})`;
+ document.getElementById('cdE').innerHTML=E.length?E.map(r=>{const p=PM[r.pid]||{};return `<article class="cd" style="border-top-color:${UCOR(p.u)}"><span class="tp">${esc(r.tit)}${r.tipo&&r.tipo!=='Relatório anual'?' · '+esc(r.tipo):''}</span><h4>${esc(p.prop||'—')}</h4>
+ <dl><dt>AIA</dt><dd>${esc(p.aia)}</dd><dt>TCRA</dt><dd>${esc(p.tcra||'—')}</dd><dt>Unidade</dt><dd>${esc(UN[p.u]||p.u)}</dd><dt>Órgão</dt><dd>${esc(p.o||'—')}</dd><dt>Prazo</dt><dd>${br(r.prev)}</dd><dt>Entrega</dt><dd>${br(r.ent)}${r.prev&&r.ent>r.prev?' <span class="al">(após o prazo)</span>':''}</dd><dt>Protocolo</dt><dd>${esc(r.prot||'—')}</dd></dl>
+ <a href="${RURL(r.id)}" target="_blank" rel="noopener">Abrir no SharePoint</a></article>`}).join(''):'<div class="empty">Nenhuma entrega registrada com data neste mês. Ao registrar a entrega na lista TCRA - Relatórios, preencha a Data de entrega para ela aparecer aqui.</div>';
+ document.getElementById('dTc').textContent=`TCRAs firmados em ${ymL(M)} (${T.length})`;
+ document.getElementById('cdT').innerHTML=T.length?T.map(x=>`<article class="cd" style="border-top-color:${UCOR(x.u)}"><span class="tp">${esc(x.c||'Sem compromisso informado')}</span><h4>${esc(x.prop||'—')}</h4>
+ <dl><dt>TCRA</dt><dd>${esc(x.tcra||'—')}</dd><dt>AIA</dt><dd>${esc(x.aia)}</dd><dt>Unidade</dt><dd>${esc(UN[x.u]||x.u)}</dd><dt>Órgão</dt><dd>${esc(x.o||'—')}</dd><dt>Firmado em</dt><dd>${br(x.dtcra)}</dd><dt>Área</dt><dd>${x.area==null?'—':nf(x.area,2)+' ha'}${x.mudas?' · '+nf(x.mudas)+' mudas':''}</dd><dt>Situação</dt><dd>${stB(x.s)}</dd>${x.p?`<dt>Responsável</dt><dd>${esc(x.p)}</dd>`:''}</dl>
+ <a href="${PURL(x.id)}" target="_blank" rel="noopener">Abrir no SharePoint</a></article>`).join(''):'<div class="empty">Nenhum TCRA firmado neste mês com os filtros atuais.</div>';
+ document.getElementById('dNo').textContent=`Notificações recebidas em ${ymL(M)} (${N.length})`;
+ document.getElementById('tNo').innerHTML=procTable(N,'dnot','Recebida em');
+ document.getElementById('dAi').textContent=`Novos autos (AIA) em ${ymL(M)} (${A.length})`;
+ document.getElementById('tAi').innerHTML=procTable(A,'dproc','Data do processo')}
+document.getElementById('ms').addEventListener('change',e=>{st.mes=e.target.value;destaques()});
+document.getElementById('mp').addEventListener('click',()=>{const m=shiftYM(st.mes,-1);if(m>=shiftYM(curYM,-35)){st.mes=m;destaques()}});
+document.getElementById('mn').addEventListener('click',()=>{const m=shiftYM(st.mes,1);if(m<=shiftYM(curYM,12)){st.mes=m;destaques()}});
+document.getElementById('mini').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.querySelector(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}});
 
 const BK=[['late','Atrasados','#DF4636',r=>!r.ok&&r.prev&&r.prev<TODAY],['30','Vencem em 30 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(30)],['60','Vencem em 60 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60)],['open','Todos os pendentes','#B3DD64',r=>!r.ok],['done','Entregues','#07583C',r=>r.ok]];
 function relTable(list){if(!list.length)return '<div class="empty">Nenhum relatório neste grupo com os filtros atuais.</div>';
@@ -479,10 +551,12 @@ const tb=document.getElementById('tema');const isDark=()=>document.documentEleme
 const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Tema claro':'Tema escuro';try{localStorage.setItem('painelTCRATema',t)}catch(e){}};
 try{const t=localStorage.getItem('painelTCRATema');if(t)setT(t);else tb.textContent=isDark()?'Tema claro':'Tema escuro'}catch(e){}
 tb.addEventListener('click',()=>setT(isDark()?'light':'dark'));
-const TS=[['#tabs','visao','Quatro páginas','Use os botões coloridos: Visão geral, Agenda de entregas, Por propriedade e Lista completa.'],
+const TS=[['#tabs','visao','Cinco páginas','Use os botões coloridos: Visão geral, Destaques do mês, Agenda de entregas, Por propriedade e Lista completa.'],
  ['.fb','visao','Filtros','Escolha unidade, situação, órgão, compromisso, responsável, município ou ano. Os filtros valem para todas as páginas.'],
  ['#kp','visao','Números principais','Clique num cartão: atrasados e "vencem em 60 dias" abrem a agenda; os outros viram filtro.'],
  ['#cV','visao','Vencimentos por mês','Cada coluna é um mês; a vermelha junta o que já venceu. Clique para ver os relatórios na agenda.'],
+ ['.mh','destaques','Destaques do mês','Escolha o mês aqui (dá para ver também os próximos 12 meses). A página mostra os prazos do mês, o que foi entregue, os TCRAs firmados, as notificações e os novos autos.'],
+ ['#mini','destaques','Resumo do mês','Clique num quadrado para descer até a lista correspondente.'],
  ['#bk','agenda','Agenda de entregas','Escolha o grupo: atrasados, vencem em 30 ou 60 dias, todos os pendentes ou entregues.'],
  ['#tB','agenda','Gerar relatório','Em cada relatório pendente, o botão Gerar relatório baixa um Word com os dados das listas já preenchidos, no modelo do órgão e do compromisso.'],
  ['#pp','propriedades','Por propriedade','Cada fazenda com seus processos, área e próximo prazo. Bordas vermelhas têm relatório atrasado.'],
@@ -499,9 +573,9 @@ addEventListener('resize',()=>tov.classList.contains('on')&&tPos());addEventList
 
 if(window.self!==window.top){document.documentElement.classList.add('emb');document.querySelector('.hb .t').insertAdjacentHTML('beforeend','<p style="margin-top:14px;display:flex;gap:8px"><button class="hbtn" onclick="document.getElementById(\'guia\').click()">Como usar</button><button class="hbtn" onclick="document.getElementById(\'tema\').click()">Trocar tema</button></p>')}
 
-function render(){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+st.view));document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+st.view));({visao,agenda,propriedades,lista})[st.view]()}
+function render(){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+st.view));document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+st.view));({visao,destaques,agenda,propriedades,lista})[st.view]()}
 function upd(){st.page=0;save();drawOpts();chips();render()}
-function route(){const h=location.hash.slice(1);st.view=['visao','agenda','propriedades','lista'].includes(h)?h:'visao';render()}
+function route(){const h=location.hash.slice(1);st.view=['visao','destaques','agenda','propriedades','lista'].includes(h)?h:'visao';render()}
 addEventListener('hashchange',()=>{route();if(!tov.classList.contains('on'))document.getElementById('tabs').scrollIntoView({block:'start'})});
 const nt=document.getElementById('nt');document.getElementById('chips').innerHTML='<span class="cnt">Carregando…</span>';
 carregar().then(()=>{const c=CARGA?new Date(CARGA):null;nt.textContent=`Dados das listas TCRA - Processos e TCRA - Relatórios: ${P.length} processos e ${R.length} relatórios, copiados em ${c?c.toLocaleDateString('pt-BR')+' às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}. A cópia é atualizada todo dia de manhã.`;drawOpts();chips();route()})
