@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de TCRA – Meio Ambiente</title>
+<meta name="claude:search" content="Painel dos processos de AIA e TCRA de Meio Ambiente, com filtros por unidade, situação, órgão, compromisso e responsável. Mostra números gerais, a agenda de entregas de relatórios, a situação por propriedade e a lista completa, e gera o rascunho do relatório anual em Word. Visual no estilo de uma página do SharePoint, em verde, laranja e verde-limão.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#07583C;--l:#B3DD64;--o:#FDB952;--r:#DF4636;--bg:light-dark(#f3f5f3,#0a2328);--card:light-dark(#fff,#0f3036);--ink:light-dark(#1b2b25,#e4efec);--mut:light-dark(#5b6b64,#9dbbb6);--line:light-dark(#dfe6e2,#1e4a50);--pale:light-dark(#e6f2dc,#16443f);--hero:light-dark(#07583C,#07483a);--link:light-dark(#07583C,#B3DD64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--mut);font-size:13px;margin:0 0 16px}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.suite{background:var(--g);color:#fff;height:48px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.suite b{font-weight:600}.suite .s{flex:0 1 420px;margin:0 auto;background:#fff;color:#5b6b64;border-radius:4px;height:32px;display:flex;align-items:center;padding:0 12px;font-size:13px}
+.site{background:var(--g);color:#fff;border-top:1px solid #ffffff22}
+.site .wrap{display:flex;align-items:center;gap:16px;min-height:52px;flex-wrap:wrap}
+.site .nm{font-weight:700}.site nav{display:flex;gap:18px;font-size:14px;margin-left:auto;flex-wrap:wrap;align-items:center}.site nav a{color:#fff;text-decoration:none;opacity:.9}
+.hbtn{background:none;border:1px solid #ffffff88;color:#fff;border-radius:2px;height:36px;padding:0 12px;font-weight:600;cursor:pointer;font-size:13px}.hbtn:hover{background:#ffffff1a}
+@media(max-width:760px){.suite .s{display:none}}
+</style>
+<div class="suite"><b>SharePoint</b><div class="s">Pesquisar este site</div></div>
+<div class="site"><div class="wrap"><span class="nm">MEIO AMBIENTE</span><nav><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/TCRA_Processos/">Processos</a><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/TCRA_Relatorios/">Relatórios</a><button class="hbtn" id="guia">Como usar</button><button class="hbtn" id="tema">Tema escuro</button></nav></div></div>
+
+<style>
+.hero{padding:24px 0 0}
+.hb{background:var(--hero);color:#fff;border-radius:2px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.hb .t{padding:30px 32px 26px}
+.pill{display:inline-block;background:var(--o);color:#3b2a00;font-weight:700;font-size:12px;padding:3px 12px;border-radius:99px}
+.hb h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:14px 0 12px}
+.hb h1 span{color:var(--l)}
+.hb p{margin:0;opacity:.9;max-width:52ch;font-size:15px}
+.hb .art{position:relative;min-height:220px}
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 24px 22px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#1b2b25;border:3px solid transparent;text-align:center;padding:4px}
+.tabs a:nth-child(1){background:var(--l)}.tabs a:nth-child(2){background:var(--o)}.tabs a:nth-child(3){background:#fff}.tabs a:nth-child(4){background:var(--r);color:#fff}
+.tabs a[aria-current]{border-color:#fff;box-shadow:inset 0 -5px 0 #1b2b25}
+@media(max-width:760px){.hb{grid-template-columns:1fr}.hb .art{display:none}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 16px}.hb .t{padding:22px 20px}}
+</style>
+<header class="hero wrap"><div class="hb">
+<div class="t"><span class="pill">SSMA - MEIO AMBIENTE</span>
+<h1>AIA e TCRA <span>sob controle.</span></h1>
+<p>Processos, prazos dos relatórios anuais e compromissos de recuperação, lidos das listas de TCRA do site de Meio Ambiente.</p></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+<circle cx="335" cy="52" r="26" fill="#FDB952"/>
+<circle cx="200" cy="130" r="98" fill="none" stroke="#B3DD64" stroke-width="2" stroke-dasharray="3 7"/>
+<circle cx="200" cy="130" r="72" fill="#B3DD64"/>
+<rect x="150" y="84" width="100" height="96" rx="6" fill="#fff"/><rect x="150" y="84" width="100" height="22" rx="6" fill="#07583C"/>
+<g fill="#e6f2dc" stroke="#07583C" stroke-width="2"><rect x="160" y="116" width="18" height="16"/><rect x="186" y="116" width="18" height="16"/><rect x="212" y="116" width="18" height="16"/><rect x="160" y="140" width="18" height="16"/><rect x="186" y="140" width="18" height="16"/></g>
+<rect x="212" y="140" width="18" height="16" fill="#FDB952" stroke="#07583C" stroke-width="2"/>
+<path d="M60 240c0-60 10-100 30-130M90 110c-14-4-24 2-30 14 14 2 24-4 30-14zM74 170c-14-6-26 0-32 12 14 4 26-2 32-12zM340 240c0-50-8-86-24-112M316 128c12-6 24-2 30 10-12 4-24 0-30-10zM330 180c12-6 24 0 28 12-12 2-22-2-28-12z" stroke="#B3DD64" stroke-width="3" fill="none"/>
+</svg></div>
+<nav class="tabs" id="tabs"><a href="#visao">Visão geral</a><a href="#agenda">Agenda de entregas</a><a href="#propriedades">Por propriedade</a><a href="#lista">Lista completa</a></nav>
+</div></header>
+
+<style>
+.fb{position:relative;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.fb{position:sticky;top:0}}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ms{position:relative}
+.ms>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:2px;font-size:14px;white-space:nowrap}
+.ms>summary::-webkit-details-marker{display:none}
+.ms>summary::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.ms.on>summary{border-color:var(--g);box-shadow:inset 0 -3px 0 var(--l);font-weight:600}
+.ms .pn{position:absolute;top:calc(100% + 4px);left:0;width:min(340px,86vw);max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0003;padding:8px;z-index:30}
+.ms .pn input[type=search]{width:100%;height:36px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.ms label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14px;cursor:pointer}
+.ms label:hover{background:var(--pale)}.ms label i{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px}
+.ms .ac{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.ms .ac button{border:0;background:none;color:var(--link);font-weight:600;font-size:13px;cursor:pointer;padding:4px}
+.q{flex:1 1 220px;height:40px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;align-items:center}
+.chip{background:var(--pale);border:0;border-radius:99px;padding:4px 10px;cursor:pointer}.chip:hover{text-decoration:line-through}
+.clr{border:0;background:none;color:var(--r);font-weight:700;cursor:pointer;font-size:13px}
+.cnt{color:var(--mut)}
+.ft{display:none;height:44px;border:1px solid var(--g);background:var(--card);font-weight:700;padding:0 16px;cursor:pointer;border-radius:2px}
+@media(max-width:760px){.ft{display:inline-block}.fr.hide>:not(.q){display:none}.fr .q{flex-basis:100%}}
+</style>
+<section class="fb" aria-label="Filtros"><div class="wrap">
+<button class="ft" id="ft" aria-expanded="false">Filtros</button>
+<div class="fr hide" id="fr"><input class="q" id="q" type="search" placeholder="Buscar AIA, TCRA, processo, fazenda…" aria-label="Buscar"></div>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<style>
+main{padding:24px 0 48px}
+.view{display:none}.view.on{display:block}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.k{padding:18px 18px 16px;border-radius:2px;cursor:pointer;border:0;text-align:left;display:block;width:100%}
+.k b{display:block;font-size:44px;font-weight:800;line-height:1}
+.k span{display:block;font-weight:700;margin-top:8px;font-size:15px;line-height:1.25}
+.k small{display:block;font-size:12px;margin-top:8px;opacity:.85}
+.k1{background:var(--g);color:#fff}.k2{background:var(--r);color:#fff}.k3{background:var(--o);color:#2b1f00}.k4{background:var(--l);color:#1b2b25}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:2px}
+.box h3{margin:0 0 2px;font-size:16px;font-weight:700}.box .sub{margin-bottom:12px}
+.wide{grid-column:1/-1}
+@media(max-width:860px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:3px 0;cursor:pointer;font-size:13px;border-radius:2px}
+.br:hover{background:var(--pale)}.br .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr{height:14px;background:light-dark(#eef2ef,#173f44);display:flex;border-radius:0 4px 4px 0;overflow:hidden}
+.tr i{display:block;height:100%;border-right:2px solid var(--card)}.tr i:last-child{border-right:0;border-radius:0 4px 4px 0}
+.br .n{text-align:right;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-bottom:10px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:18px;border-bottom:1px solid var(--line)}
+.cols button{flex:1;border:0;padding:0;background:none;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer}
+.cols button i{display:block;width:100%;max-width:28px;background:var(--g);border-radius:4px 4px 0 0;min-height:2px}
+.cols button.late i{background:var(--r)}
+.cols button em{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.xl{display:flex;gap:3px;font-size:10px;color:var(--mut);margin-top:4px}.xl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-visao">
+<h2 id="vt"></h2><p class="sub" id="vs"></p>
+<div class="kp" id="kp"></div>
+<div class="grid">
+<div class="box"><h3>Situação por unidade</h3><p class="sub">Processos no filtro atual · clique para filtrar</p><div class="lg" id="lgS"></div><div id="cU"></div></div>
+<div class="box"><h3>Relatórios por mês de vencimento</h3><p class="sub">Não entregues · vermelho = já vencidos · clique para ver na agenda</p><div class="cols" id="cV"></div><div class="xl" id="xV"></div></div>
+<div class="box"><h3>Por compromisso</h3><p class="sub">Processos no filtro atual</p><div id="cC"></div></div>
+<div class="box"><h3>Por órgão</h3><p class="sub">Processos no filtro atual</p><div id="cO"></div></div>
+<div class="box wide"><h3>Área e mudas dos compromissos em andamento</h3><p class="sub">Soma por unidade dos processos com situação Em andamento</p><div id="cA"></div></div>
+</div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.bk button{border:1px solid var(--line);background:var(--card);padding:14px 12px;text-align:left;cursor:pointer;border-radius:2px;border-top:6px solid var(--c)}
+.bk button b{display:block;font-size:30px;font-weight:800;line-height:1.1}.bk button span{font-size:13px;font-weight:600}
+.bk button[aria-pressed=true]{background:var(--pale);outline:2px solid var(--g)}
+@media(max-width:900px){.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-agenda">
+<h2>Agenda de entregas</h2><p class="sub">Relatórios anuais e respostas a notificações. Use <b>Gerar relatório</b> para baixar o rascunho em Word já preenchido.</p>
+<div class="bk" id="bk"></div>
+<h3 class="sec" id="bkT"></h3><div id="tB"></div>
+</section>
+
+<style>
+.props{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--g);padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:6px}
+.pc h4{margin:0;font-size:16px}.pc .m{color:var(--mut);font-size:13px}
+.pc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:4px 0 0;font-size:13px}.pc dt{color:var(--mut)}.pc dd{margin:0}
+.pc button{align-self:flex-start;margin-top:auto;border:0;background:none;color:var(--link);font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline}
+h3.sec{font-size:18px;margin:6px 0 10px}
+.empty{padding:22px;background:var(--card);border:1px dashed var(--line);color:var(--mut);margin-bottom:24px}
+</style>
+<section class="view" id="v-propriedades">
+<h2>Por propriedade</h2><p class="sub">Cada fazenda com seus processos, compromissos e o próximo prazo. Clique em "Ver processos" para filtrar a lista.</p>
+<div class="props" id="pp"></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:13px}
+th{text-align:left;font-weight:700;padding:9px 10px;border-bottom:2px solid var(--g);white-space:nowrap;cursor:pointer;user-select:none;background:var(--card)}
+th[aria-sort=ascending]::after{content:" ▲";font-size:10px}th[aria-sort=descending]::after{content:" ▼";font-size:10px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--pale)}
+.st{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--c);color:var(--fc,#1b2b25)}
+.al{color:var(--r);font-weight:700}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tb button,.pg button,.gb{height:36px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:600;cursor:pointer;border-radius:2px;white-space:nowrap}
+.gb{border-color:var(--g);color:var(--link)}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<section class="view" id="v-lista">
+<div class="tb"><div><h2>Lista completa de processos</h2><p class="sub" id="ls" style="margin:0"></p></div><button id="cp">Copiar tabela (CSV)</button></div>
+<div id="tL"></div><div class="pg" id="pg"></div>
+</section>
+
+<p class="note" id="nt">Carregando os dados das listas de TCRA…</p>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:#0008;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.dlg.on{display:flex}
+.dc{background:var(--card);color:var(--ink);width:min(720px,100%);border-top:6px solid var(--g);padding:22px;border-radius:2px;box-shadow:0 12px 40px #0006}
+.dc h3{margin:0 0 4px;font-size:20px}.dc .sub{margin-bottom:12px}
+.dc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin:0 0 14px}.dc dt{color:var(--mut)}.dc dd{margin:0}
+.mdl{background:var(--pale);padding:12px 14px;border-radius:2px;font-size:14px;margin-bottom:14px}
+.mdl ol{margin:6px 0 0;padding-left:20px}
+.dc .act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dc .act button{height:44px;padding:0 18px;font-weight:700;cursor:pointer;border-radius:2px;border:1px solid var(--line);background:var(--card)}
+.dc .act .pr{background:var(--g);color:#fff;border-color:var(--g)}
+.warn{font-size:12px;color:var(--mut);margin:0 0 14px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="dc">
+<h3 id="dT">Gerar relatório</h3><p class="sub" id="dS"></p>
+<dl id="dD"></dl>
+<div class="mdl" id="dM"></div>
+<p class="warn">Modelo provisório: a estrutura será ajustada aos relatórios reais de cada órgão. O Word sai com os dados das listas preenchidos e com os campos de campo (fotos, medições, conclusões) marcados em [colchetes] para completar.</p>
+<div class="act"><button id="dX">Fechar</button><button class="pr" id="dG">Baixar Word</button></div>
+</div></div>
+
+<style>
+.tov{position:fixed;inset:0;z-index:100;display:none}.tov.on{display:block}
+.thl{position:fixed;border:3px solid var(--o);border-radius:4px;box-shadow:0 0 0 9999px #0009;transition:all .25s;pointer-events:none}
+.tcd{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-top:6px solid var(--g);padding:18px;box-shadow:0 10px 30px #0006;border-radius:2px}
+.tcd small{color:var(--mut);font-weight:700}.tcd h3{margin:4px 0 6px;font-size:18px}.tcd p{margin:0 0 14px;font-size:14px}
+.tcd .tb2{display:flex;gap:8px;justify-content:flex-end}
+.tcd button{height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;border-radius:2px}
+.tcd button.pr{background:var(--g);color:#fff;border-color:var(--g)}.tcd .sk{margin-right:auto;border:0;color:var(--mut)}
+.emb .suite,.emb .site{display:none}.emb .hero{padding-top:0}
+</style>
+<div class="tov" id="tov" role="dialog" aria-modal="true" aria-labelledby="tTi"><div class="thl" id="thl"></div><div class="tcd"><small id="tSt"></small><h3 id="tTi"></h3><p id="tTx"></p><div class="tb2"><button class="sk" id="tX">Fechar</button><button id="tB">Voltar</button><button class="pr" id="tN">Próximo</button></div></div></div>
+
+<script>
+{
+const SB='https://umpctnchhmyvpjwxllaj.supabase.co',SK='sb_publishable_lxiF04jATB1HMLINX-FvOg_3JOjXxrQ';
+const SITE='https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/';
+const PURL=id=>SITE+'TCRA_Processos/DispForm.aspx?ID='+id,RURL=id=>SITE+'TCRA_Relatorios/DispForm.aspx?ID='+id;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');const now=new Date();const TODAY=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+const addD=n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—';
+const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const shiftYM=(m,n)=>{let y=+m.slice(0,4),mo=+m.slice(5,7)-1+n;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+pad(mo+1)};
+const ymLab=m=>MN[+m.slice(5,7)-1]+'/'+m.slice(2,4);
+const UN={JB:'Jaboticabal (JB)',PB:'Pereira Barreto (PB)',PI:'Pioneiros (PI)'};
+const SIT=['Em andamento','Cumprido','Arquivado','Rearquivado','Reaberto',''];
+const SC={'Em andamento':['#FDB952'],'Cumprido':['#07583C','#fff'],'Arquivado':['#a7b2ad'],'Rearquivado':['#c9d1cd'],'Reaberto':['#DF4636','#fff'],'':['#e6f2dc']};
+const nf=(v,d=0)=>v==null?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const vlab=(k,v)=>v===''?'(em branco)':k==='u'?(UN[v]||v):v;
+
+let P=[],R=[],PM={},CARGA='';
+async function carregar(){
+ const h={apikey:SK,Authorization:'Bearer '+SK};
+ const [p,r]=await Promise.all(['tcra_processos?select=*&order=id','tcra_relatorios?select=*&order=data_prevista'].map(u=>fetch(SB+'/rest/v1/'+u,{headers:h}).then(x=>{if(!x.ok)throw new Error('Supabase respondeu '+x.status);return x.json()})));
+ const s=v=>v==null?'':String(v);
+ P=p.map(x=>({id:x.id,aia:s(x.aia),u:s(x.unidade),proc:s(x.e_ambiente),ano:x.ano?String(x.ano):'',dproc:s(x.data_processo),art:s(x.art_resolucao),desc:s(x.descricao),cod:s(x.codigo),prop:s(x.propriedade),mun:s(x.municipio),o:s(x.orgao),tcra:s(x.tcra),dtcra:s(x.data_tcra),pini:s(x.prazo_inicio),pvig:s(x.prazo_vigencia),area:x.area_ha,mudas:x.mudas,c:s(x.compromisso),notif:s(x.notificacao),dnot:s(x.data_rec_notificacao),pnot:s(x.prazo_notificacao),s:s(x.situacao),p:s(x.responsavel),obs:s(x.observacoes),rel:[]}));
+ PM={};P.forEach(x=>PM[x.id]=x);
+ R=r.map(x=>({id:x.id,pid:x.processo_id,tit:s(x.titulo),num:x.numero,tipo:s(x.tipo),prev:s(x.data_prevista),ent:s(x.data_entrega),prot:s(x.protocolo),ok:!!x.entregue||!!x.data_entrega,obs:s(x.observacao)}));
+ R.forEach(x=>{const p=PM[x.pid];if(p)p.rel.push(x)});
+ CARGA=[...p,...r].reduce((a,x)=>x.carga>a?x.carga:a,'');}
+const relSt=x=>x.ok?'Entregue':!x.prev?'Sem data':x.prev<TODAY?'Atrasado':x.prev<=addD(30)?'Vence em 30 dias':'No prazo';
+const RC={'Entregue':['#07583C','#fff'],'Atrasado':['#DF4636','#fff'],'Vence em 30 dias':['#FDB952'],'No prazo':['#B3DD64'],'Sem data':['#e6f2dc']};
+const stB=(s,m=SC)=>`<span class="st" style="--c:${(m[s]||['#e6f2dc'])[0]};--fc:${(m[s]||[])[1]||'#1b2b25'}">${esc(s||'(em branco)')}</span>`;
+
+let st={sel:{},q:'',view:'visao',bk:'late',sort:['aia',1],page:0};
+try{const s=JSON.parse(localStorage.getItem('painelTCRA')||'{}');if(s.sel)st.sel=s.sel}catch(e){}
+const save=()=>{try{localStorage.setItem('painelTCRA',JSON.stringify({sel:st.sel}))}catch(e){}};
+const FL=[['u','Unidade'],['s','Situação'],['o','Órgão'],['c','Compromisso'],['p','Responsável'],['mun','Município'],['ano','Ano do AIA']];
+const fr=document.getElementById('fr');
+fr.insertAdjacentHTML('beforeend',FL.map(([k,l])=>`<details class="ms" id="f-${k}"><summary>${l}</summary><div class="pn"><div class="ac"><button data-a="all">Marcar todos</button><button data-a="none">Limpar</button></div><input type="search" placeholder="Procurar" aria-label="Procurar em ${l}"><div class="ops"></div></div></details>`).join(''));
+function match(x,skip){for(const [k] of FL){if(k===skip)continue;const v=st.sel[k];if(v&&v.length&&!v.includes(x[k]))return false}
+ if(st.q){const q=st.q.toLowerCase();if(!(x.aia+' '+x.tcra+' '+x.proc+' '+x.prop+' '+x.cod+' '+x.c+' '+x.mun).toLowerCase().includes(q))return false}return true}
+const rows=()=>P.filter(x=>match(x));
+function drawOpts(){for(const [k,l] of FL){const el=document.getElementById('f-'+k),cnt={};P.filter(x=>match(x,k)).forEach(x=>cnt[x[k]]=(cnt[x[k]]||0)+1);
+ const all=[...new Set(P.map(x=>x[k]))].sort((a,b)=>k==='s'?SIT.indexOf(a)-SIT.indexOf(b):k==='ano'?b.localeCompare(a):(cnt[b]||0)-(cnt[a]||0)||a.localeCompare(b));
+ const sel=st.sel[k]||[],f=el.querySelector('input[type=search]').value.toLowerCase();
+ el.querySelector('.ops').innerHTML=all.filter(v=>!f||vlab(k,v).toLowerCase().includes(f)).map(v=>`<label><input type="checkbox" value="${esc(v)}" ${sel.includes(v)?'checked':''}> <span>${esc(vlab(k,v))}</span><i>${cnt[v]||0}</i></label>`).join('');
+ el.classList.toggle('on',sel.length>0);el.querySelector('summary').textContent=l+(sel.length?` (${sel.length})`:'');}
+ const n=FL.reduce((a,[k])=>a+((st.sel[k]||[]).length?1:0),0);document.getElementById('ft').textContent='Filtros'+(n?` (${n})`:'')}
+fr.addEventListener('change',e=>{const d=e.target.closest('.ms');if(d&&e.target.type==='checkbox'){const k=d.id.slice(2);const s=new Set(st.sel[k]||[]);e.target.checked?s.add(e.target.value):s.delete(e.target.value);st.sel[k]=[...s];upd()}});
+fr.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value.trim();upd()}else if(e.target.closest('.ms'))drawOpts()});
+fr.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.closest('.ms').id.slice(2);st.sel[k]=b.dataset.a==='none'?[]:[...b.closest('.pn').querySelectorAll('.ops input')].map(i=>i.value);upd()});
+document.addEventListener('click',e=>{document.querySelectorAll('.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.getElementById('ft').addEventListener('click',e=>{const h=document.getElementById('fr').classList.toggle('hide');e.target.setAttribute('aria-expanded',!h)});
+function chips(){const c=[];for(const [k,l] of FL)(st.sel[k]||[]).forEach(v=>c.push(`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(l)}: ${esc(vlab(k,v))} ✕</button>`));
+ if(st.q)c.push(`<button class="chip" data-k="_q">Busca: ${esc(st.q)} ✕</button>`);
+ document.getElementById('chips').innerHTML=`<span class="cnt">${rows().length} de ${P.length} processos</span>`+(c.length?c.join('')+'<button class="clr" id="clr">Limpar filtros</button>':'')}
+document.getElementById('chips').addEventListener('click',e=>{if(e.target.id==='clr'){st.sel={};st.q='';document.getElementById('q').value='';return upd()}
+ const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k==='_q'){st.q='';document.getElementById('q').value=''}else st.sel[b.dataset.k]=st.sel[b.dataset.k].filter(v=>v!==b.dataset.v);upd()});
+const toggle=(k,v)=>{const s=new Set(st.sel[k]||[]);s.has(v)?s.delete(v):s.add(v);st.sel[k]=[...s];upd()};
+
+function bars(id,k,list,{max,color='#07583C'}={}){const cnt={};list.forEach(x=>cnt[x[k]]=(cnt[x[k]]||0)+1);
+ let e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);if(max)e=e.slice(0,max);const top=Math.max(1,...e.map(x=>x[1]));
+ document.getElementById(id).innerHTML=e.length?e.map(([v,n])=>`<div class="br" data-k="${k}" data-v="${esc(v)}" title="${esc(vlab(k,v))}: ${n}"><span class="lb">${esc(vlab(k,v))}</span><span class="tr"><i style="width:${n/top*100}%;background:${color}"></i></span><span class="n">${n}</span></div>`).join(''):'<p class="sub">Nada no filtro atual.</p>'}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.br[data-k]');if(b)toggle(b.dataset.k,b.dataset.v)});
+const relOf=L=>{const ids=new Set(L.map(x=>x.id));return R.filter(r=>ids.has(r.pid))};
+
+function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento');
+ const late=RR.filter(r=>!r.ok&&r.prev&&r.prev<TODAY),n60=RR.filter(r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60));
+ const area=and.reduce((a,x)=>a+(+x.area||0),0),mud=and.reduce((a,x)=>a+(+x.mudas||0),0);
+ document.getElementById('vt').textContent=`${and.length} processos em andamento, ${late.length} relatórios atrasados`;
+ document.getElementById('vs').textContent=late.length?'Os atrasados vindos da planilha precisam ser confirmados pela equipe: se já foram entregues, informe a data e o protocolo na lista de relatórios.':'Nenhum relatório atrasado no filtro atual.';
+ const by=a=>['JB','PB','PI'].map(u=>[u,a.filter(x=>(x.u||PM[x.pid]?.u)===u).length]).filter(x=>x[1]).map(x=>x.join(' ')).join(' · ');
+ document.getElementById('kp').innerHTML=[['k1',and.length,'Processos em andamento',by(and),'s','Em andamento'],['k2',late.length,'Relatórios atrasados',by(late),'#a','late'],['k3',n60.length,'Relatórios vencem em 60 dias',by(n60),'#a','60'],['k4',nf(area,1)+' ha','Área em recuperação',nf(mud)+' mudas nos compromissos em andamento','s','Em andamento']]
+  .map(([c,n,t,s,k,v])=>`<button class="k ${c}" data-kk="${k}" data-kv="${esc(v)}"><b>${n}</b><span>${t}</span><small>${s||'—'}</small></button>`).join('');
+ document.getElementById('lgS').innerHTML=SIT.filter(Boolean).map(s=>`<span style="--c:${SC[s][0]}">${s}</span>`).join('')+'<span style="--c:#e6f2dc">Sem situação</span>';
+ const us=['JB','PB','PI'].filter(u=>L.some(x=>x.u===u)),top=Math.max(1,...us.map(u=>L.filter(x=>x.u===u).length));
+ document.getElementById('cU').innerHTML=us.map(u=>{const a=L.filter(x=>x.u===u);return `<div class="br" data-k="u" data-v="${u}"><span class="lb">${UN[u]}</span><span class="tr" style="width:${a.length/top*100}%">${SIT.map(s=>{const n=a.filter(x=>x.s===s).length;return n?`<i style="width:${n/a.length*100}%;background:${SC[s][0]}" title="${s||'Sem situação'}: ${n}"></i>`:''}).join('')}</span><span class="n">${a.length}</span></div>`}).join('');
+ const open=RR.filter(r=>!r.ok&&r.prev),cur=TODAY.slice(0,7),ks=['atr'];for(let i=0;i<12;i++)ks.push(shiftYM(cur,i));
+ const cnt=ks.map(m=>m==='atr'?open.filter(r=>r.prev<TODAY&&r.prev.slice(0,7)<cur).length:open.filter(r=>r.prev.slice(0,7)===m).length),mx=Math.max(1,...cnt);
+ document.getElementById('cV').innerHTML=ks.map((m,i)=>`<button class="${m==='atr'?'late':''}" data-b="${m==='atr'?'late':'m'+m}" title="${m==='atr'?'Vencidos antes deste mês':ymLab(m)}: ${cnt[i]}"><em>${cnt[i]||''}</em><i style="height:${cnt[i]/mx*100}%"></i></button>`).join('');
+ document.getElementById('xV').innerHTML=ks.map(m=>`<span>${m==='atr'?'antes':ymLab(m)}</span>`).join('');
+ bars('cC','c',L,{max:10});bars('cO','o',L);
+ const ua=['JB','PB','PI'].map(u=>{const a=and.filter(x=>x.u===u);return [u,a.reduce((s,x)=>s+(+x.area||0),0),a.reduce((s,x)=>s+(+x.mudas||0),0),a.length]}).filter(x=>x[3]);const ta=Math.max(1,...ua.map(x=>x[1]));
+ document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} processos</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum processo em andamento no filtro atual.</p>'}
+document.getElementById('kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;if(b.dataset.kk==='#a'){st.bk=b.dataset.kv;location.hash='agenda'}else toggle(b.dataset.kk,b.dataset.kv)});
+document.getElementById('cV').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;location.hash='agenda'}});
+
+const BK=[['late','Atrasados','#DF4636',r=>!r.ok&&r.prev&&r.prev<TODAY],['30','Vencem em 30 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(30)],['60','Vencem em 60 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60)],['open','Todos os pendentes','#B3DD64',r=>!r.ok],['done','Entregues','#07583C',r=>r.ok]];
+function relTable(list){if(!list.length)return '<div class="empty">Nenhum relatório neste grupo com os filtros atuais.</div>';
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Relatório</th><th>AIA</th><th>TCRA</th><th>Propriedade</th><th>Unid.</th><th>Órgão</th><th>Compromisso</th><th>Data prevista</th><th>Situação</th><th>Entrega / protocolo</th><th></th></tr></thead><tbody>${list.map(r=>{const p=PM[r.pid]||{};const s=relSt(r);
+ return `<tr><td><a href="${RURL(r.id)}" target="_blank" rel="noopener"><b>${esc(r.tit)}</b></a>${r.tipo&&r.tipo!=='Relatório anual'?`<br><small class="cnt">${esc(r.tipo)}</small>`:''}</td><td><a href="${PURL(r.pid)}" target="_blank" rel="noopener">${esc(p.aia)}</a></td><td>${esc(p.tcra||'—')}</td><td>${esc(p.prop)}</td><td>${esc(p.u)}</td><td>${esc(p.o)}</td><td>${esc(p.c)}</td><td class="${s==='Atrasado'?'al':''}">${br(r.prev)}</td><td>${stB(s,RC)}</td><td>${r.ent?br(r.ent):''}${r.prot?'<br><small class="cnt">'+esc(r.prot)+'</small>':''}</td><td>${r.ok?'':`<button class="gb" data-g="${r.id}">Gerar relatório</button>`}</td></tr>`}).join('')}</tbody></table></div>`}
+function agenda(){const RR=relOf(rows());
+ document.getElementById('bk').innerHTML=BK.map(([k,l,c,f])=>`<button style="--c:${c}" data-b="${k}" aria-pressed="${st.bk===k}"><b>${RR.filter(f).length}</b><span>${l}</span></button>`).join('');
+ let title,list;if(st.bk.startsWith('m')){const m=st.bk.slice(1);list=RR.filter(r=>!r.ok&&r.prev.slice(0,7)===m);title=`Vencem em ${ymLab(m)}`}else{const b=BK.find(x=>x[0]===st.bk)||BK[0];list=RR.filter(b[3]);title=b[1]}
+ list.sort((a,b)=>st.bk==='done'?(b.prev||'').localeCompare(a.prev||''):(a.prev||'9').localeCompare(b.prev||'9'));
+ document.getElementById('bkT').textContent=`${title} (${list.length})`;document.getElementById('tB').innerHTML=relTable(list.slice(0,300))+(list.length>300?'<p class="sub">Mostrando os 300 primeiros. Use os filtros para reduzir.</p>':'')}
+document.getElementById('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;agenda()}});
+
+function propriedades(){const L=rows(),g={};L.forEach(x=>{const k=x.prop||'(sem propriedade)';(g[k]=g[k]||[]).push(x)});
+ const arr=Object.entries(g).map(([k,a])=>{const rr=a.flatMap(x=>x.rel).filter(r=>!r.ok&&r.prev).sort((x,y)=>x.prev.localeCompare(y.prev));return {k,a,and:a.filter(x=>x.s==='Em andamento').length,late:rr.filter(r=>r.prev<TODAY).length,next:rr[0],area:a.filter(x=>x.s==='Em andamento').reduce((s,x)=>s+(+x.area||0),0)}}).sort((x,y)=>y.late-x.late||y.and-x.and||x.k.localeCompare(y.k));
+ document.getElementById('pp').innerHTML=arr.length?arr.map(o=>`<article class="pc" style="border-top-color:${o.late?'#DF4636':o.and?'#FDB952':'#07583C'}"><h4>${esc(o.k)}</h4><span class="m">${esc([...new Set(o.a.map(x=>x.mun).filter(Boolean))].join(', '))} · ${esc([...new Set(o.a.map(x=>x.u).filter(Boolean))].join(', '))}</span>
+ <dl><dt>Processos</dt><dd>${o.a.length} (${o.and} em andamento)</dd><dt>Compromissos</dt><dd>${esc([...new Set(o.a.map(x=>x.c).filter(Boolean))].join(', ')||'—')}</dd><dt>Área em andamento</dt><dd>${nf(o.area,2)} ha</dd><dt>Atrasados</dt><dd class="${o.late?'al':''}">${o.late}</dd><dt>Próximo prazo</dt><dd>${o.next?br(o.next.prev)+' · '+esc(PM[o.next.pid]?.aia||''):'—'}</dd></dl>
+ <button data-prop="${esc(o.k)}">Ver processos desta propriedade</button></article>`).join(''):'<div class="empty">Nenhuma propriedade no filtro atual.</div>'}
+document.getElementById('pp').addEventListener('click',e=>{const b=e.target.closest('[data-prop]');if(b){st.q=b.dataset.prop;document.getElementById('q').value=st.q;location.hash='lista';upd()}});
+
+const COLS=[['aia','AIA'],['u','Unid.'],['tcra','TCRA'],['prop','Propriedade'],['mun','Município'],['o','Órgão'],['c','Compromisso'],['area','Área (ha)'],['dtcra','Data do TCRA'],['nx','Próximo relatório'],['s','Situação'],['p','Responsável']];
+const nxt=x=>{const r=x.rel.filter(r=>!r.ok&&r.prev).sort((a,b)=>a.prev.localeCompare(b.prev))[0];return r?r.prev:''};
+const PS=50;
+function sorted(){const [k,d]=st.sort;const val=x=>k==='nx'?nxt(x):k==='area'?(x.area==null?'':String(1e6+ +x.area).padStart(12,'0')):x[k];return rows().sort((a,b)=>{const x=val(a)||'',y=val(b)||'';if(!x&&y)return 1;if(x&&!y)return -1;return String(x).localeCompare(String(y),'pt',{numeric:true})*d})}
+function lista(){const L=sorted(),pages=Math.max(1,Math.ceil(L.length/PS));if(st.page>=pages)st.page=0;
+ document.getElementById('ls').textContent=`${L.length} processos no filtro atual. Clique no título da coluna para ordenar.`;
+ const pg=L.slice(st.page*PS,st.page*PS+PS);
+ document.getElementById('tL').innerHTML=pg.length?`<div class="scroll"><table class="stack"><thead><tr>${COLS.map(([k,l])=>`<th data-s="${k}" aria-sort="${st.sort[0]===k?(st.sort[1]>0?'ascending':'descending'):'none'}">${l}</th>`).join('')}</tr></thead><tbody>${pg.map(x=>{const n=nxt(x);return `<tr><td><a href="${PURL(x.id)}" target="_blank" rel="noopener"><b>${esc(x.aia)}</b></a>${x.proc&&x.proc!==x.aia?'<br><small class="cnt">'+esc(x.proc)+'</small>':''}</td><td>${esc(x.u)}</td><td>${esc(x.tcra||'—')}</td><td>${esc(x.prop)}</td><td>${esc(x.mun)}</td><td>${esc(x.o)}</td><td>${esc(x.c)}</td><td>${x.area==null?'—':nf(x.area,2)}</td><td>${br(x.dtcra)}</td><td class="${n&&n<TODAY?'al':''}">${n?br(n):'—'}</td><td>${stB(x.s)}</td><td>${esc(x.p||'—')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum processo no filtro atual.</div>';
+ document.getElementById('pg').innerHTML=pages>1?`<button data-p="-1" ${st.page?'':'disabled'}>Anterior</button><span>Página ${st.page+1} de ${pages}</span><button data-p="1" ${st.page<pages-1?'':'disabled'}>Próxima</button>`:''}
+document.getElementById('tL').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s;st.sort=[k,st.sort[0]===k?-st.sort[1]:1];st.page=0;lista()});
+document.getElementById('pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.page+=+b.dataset.p;lista();document.getElementById('v-lista').scrollIntoView()}});
+document.getElementById('cp').addEventListener('click',async e=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const t=['ID;AIA;Unidade;Processo;Ano;TCRA;Data TCRA;Propriedade;Código;Município;Órgão;Compromisso;Área (ha);Mudas;Situação;Responsável;Próximo relatório'].concat(sorted().map(x=>[x.id,x.aia,x.u,x.proc,x.ano,x.tcra,br(x.dtcra),x.prop,x.cod,x.mun,x.o,x.c,x.area==null?'':String(x.area).replace('.',','),x.mudas??'',x.s,x.p,br(nxt(x))].map(q).join(';'))).join('\n');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado – cole no Excel'}catch(err){e.target.textContent='Não foi possível copiar'}setTimeout(()=>e.target.textContent='Copiar tabela (CSV)',2500)});
+
+/* ===== modelos de relatório (provisórios) ===== */
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function modelo(p){const o=(p.o||'').toUpperCase(),c=norm(p.c);
+ const tipo=c.includes('reflorest')?'refl':c.includes('regenera')?'regen':c.includes('aceiro')?'aceiro':'geral';
+ const org=o==='CETESB'?'CETESB':o==='CFB'?'CFB':'OUTRO';
+ const nome={refl:'Reflorestamento',regen:'Regeneração natural',aceiro:'Manutenção de aceiros',geral:'Modelo geral'}[tipo];
+ const ativ={refl:['Preparo do solo e combate a formigas: [datas e áreas]','Plantio e replantio: [quantidade de mudas, espécies, data]','Coroamento e controle de gramíneas invasoras: [frequência e método]','Adubação de cobertura: [produto, dose, data]','Cercamento e manutenção de aceiros: [extensão e data]'],
+  regen:['Isolamento da área (cerca) e retirada de fatores de degradação: [descrever]','Condução da regeneração: coroamento e controle de gramíneas: [frequência e método]','Enriquecimento com mudas, se houve: [quantidade e espécies]','Manutenção de aceiros: [extensão e data]'],
+  aceiro:['Extensão de aceiros mantidos: [metros]','Datas das manutenções no período: [datas]','Método: [roçada mecânica, gradagem, manual]','Ocorrência de fogo no período: [sim/não e detalhes]'],
+  geral:['Ações executadas no período para cumprir o compromisso: [descrever]','Documentos protocolados no órgão: [números e datas]']}[tipo];
+ const ind=(tipo==='refl'||tipo==='regen')?[['Cobertura do solo com vegetação nativa','%'],['Densidade de indivíduos nativos regenerantes','ind/ha'],['Número de espécies nativas regenerantes','espécies'],['Mortalidade das mudas no período','%'],['Mudas replantadas no período','mudas']]:tipo==='aceiro'?[['Extensão de aceiros mantida','m'],['Manutenções realizadas no período','vezes']]:[['Indicador exigido pelo órgão','[unidade]']];
+ return {key:org+'-'+tipo,org,tipo,nome:(org==='OUTRO'?(p.o||'Outro órgão'):org)+' · '+nome,ativ,ind}}
+function periodo(p,r){if(!p.dtcra||!r.num)return null;const d=new Date(p.dtcra+'T12:00:00'),a=new Date(d),b=new Date(d);a.setFullYear(d.getFullYear()+r.num-1);b.setFullYear(d.getFullYear()+r.num);const f=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear();return f(a)+' a '+f(b)}
+let cur=null;
+function abrir(rid){const r=R.find(x=>x.id===rid),p=r&&PM[r.pid];if(!p)return;const m=modelo(p);cur={r,p,m};
+ document.getElementById('dT').textContent=`Gerar ${r.tit} – AIA ${p.aia}`;
+ document.getElementById('dS').textContent=`${p.prop||''} · ${UN[p.u]||p.u} · prazo ${br(r.prev)}`;
+ const ant=p.rel.filter(x=>x.id!==r.id&&(x.num||0)<(r.num||0));
+ document.getElementById('dD').innerHTML=[['TCRA',p.tcra||'—'],['Data do TCRA',br(p.dtcra)],['Período do relatório',periodo(p,r)||'—'],['Órgão',p.o||'—'],['Compromisso',p.c||'—'],['Área e mudas',`${p.area==null?'—':nf(p.area,2)+' ha'} · ${p.mudas==null?'—':nf(p.mudas)+' mudas'}`],['Relatórios anteriores',ant.length?ant.map(x=>`${x.tit}: ${x.ok?(x.ent?'entregue '+br(x.ent):'entregue'):'não entregue'}`).join(' · '):'nenhum']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+ document.getElementById('dM').innerHTML=`<b>Modelo usado: ${esc(m.nome)}</b><ol><li>Identificação (preenchida pelas listas)</li><li>Histórico do processo e entregas anteriores (preenchido)</li><li>Atividades realizadas no período (roteiro de ${m.ativ.length} itens para completar)</li><li>Indicadores de acompanhamento (tabela para completar)</li><li>Registro fotográfico (4 quadros)</li><li>Conclusão e próximas ações</li><li>Responsável técnico e ART</li></ol>`;
+ document.getElementById('dlg').classList.add('on');document.getElementById('dG').focus()}
+const fecha=()=>document.getElementById('dlg').classList.remove('on');
+document.getElementById('dX').addEventListener('click',fecha);
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')fecha()});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)abrir(+b.dataset.g)});
+const loadDocx=()=>window.docx?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';s.onload=ok;s.onerror=()=>no(new Error('não carregou a biblioteca do Word'));document.head.appendChild(s)});
+async function gerar(){const b=document.getElementById('dG');b.textContent='Gerando…';b.disabled=true;
+ try{await loadDocx();const D=window.docx,{r,p,m}=cur;const F='Open Sans',G='07583C';
+  const T=(t,o={})=>new D.TextRun({text:String(t),font:F,size:o.size||21,bold:o.bold,color:o.color,italics:o.it});
+  const Pg=(t,o={})=>new D.Paragraph({children:Array.isArray(t)?t:[T(t,o)],spacing:{after:o.after??120},alignment:o.align});
+  const H=t=>new D.Paragraph({children:[T(t,{bold:true,size:26,color:G})],spacing:{before:280,after:120}});
+  const bd={top:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},bottom:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},left:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},right:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'}};
+  const cell=(t,o={})=>new D.TableCell({children:[new D.Paragraph({children:String(t).split('\n').map((s,i)=>new D.TextRun({text:s,font:F,size:20,bold:o.bold,break:i?1:0})),spacing:{after:40}})],shading:o.fill?{fill:o.fill,type:D.ShadingType.CLEAR,color:'auto'}:undefined,borders:bd,width:o.w?{size:o.w,type:D.WidthType.PERCENTAGE}:undefined,margins:{top:60,bottom:60,left:100,right:100}});
+  const tbl=(rows,w)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:rows.map((rw,i)=>new D.TableRow({children:rw.map((c,j)=>cell(c,{bold:rw.hd,fill:rw.hd?'E6F2DC':(w&&j===0?'F3F5F3':undefined),w:w?w[j]:undefined}))}))});
+  const kv=a=>tbl(a.map(([k,v])=>[k,v||'[completar]']),[34,66]);
+  const per=periodo(p,r);const ant=p.rel.filter(x=>x.id!==r.id&&(x.num||0)<(r.num||0)).sort((a,b)=>(a.num||0)-(b.num||0));
+  const orgNome={CETESB:'CETESB – Companhia Ambiental do Estado de São Paulo',CFB:'CFB'}[m.org]||(p.o||'[órgão]');
+  const hd=rw=>Object.assign(rw,{hd:true});
+  const kids=[
+   Pg([T('MODELO PROVISÓRIO – estrutura de exemplo, a ajustar com os relatórios reais de cada órgão. Revise todos os campos antes de protocolar.',{it:true,size:16,color:'DF4636'})]),
+   Pg([T('USINA SANTA ADÉLIA S/A',{bold:true,size:20,color:G})],{after:40}),
+   Pg([T(`${r.tit||'Relatório'} anual de acompanhamento do TCRA`,{bold:true,size:34})],{after:60}),
+   Pg([T(`${m.nome} · Ref.: TCRA nº ${p.tcra||'[nº]'} – AIA nº ${p.aia||'[nº]'}`,{size:20,color:'5B6B64'})],{after:240}),
+   Pg(`Ao(À) ${orgNome}`),
+   Pg(`Processo: ${p.proc||'[nº do processo]'}`,{after:240}),
+   H('1. Identificação'),
+   kv([['Empreendedor','Usina Santa Adélia S/A – '+(UN[p.u]||p.u||'[unidade]')],['Propriedade',p.prop],['Código da propriedade',p.cod],['Município',p.mun],['Auto de infração (AIA)',p.aia],['Processo',p.proc],['Artigo / resolução',p.art],['TCRA',p.tcra],['Data de firmamento do TCRA',p.dtcra?br(p.dtcra):''],['Compromisso',p.c],['Área do compromisso',p.area==null?'':nf(p.area,2)+' ha'],['Mudas previstas',p.mudas==null?'':nf(p.mudas)],['Relatório',`${r.tit}${per?' – período de '+per:''}`],['Prazo de entrega',br(r.prev)]]),
+   H('2. Histórico do processo'),
+   Pg(p.desc?`Objeto do auto: ${p.desc}`:'Objeto do auto: [descrever]'),
+   Pg(ant.length?'Relatórios anteriores entregues neste TCRA:':'Este é o primeiro relatório deste TCRA.'),
+   ...(ant.length?[tbl([hd(['Relatório','Data prevista','Entrega','Protocolo']),...ant.map(x=>[x.tit,br(x.prev),x.ok?(x.ent?br(x.ent):'entregue (data não registrada)'):'não entregue',x.prot||'—'])])]:[]),
+   ...(p.notif?[Pg(`Notificação recebida: ${p.notif}${p.dnot?' em '+br(p.dnot):''}${p.pnot?', prazo de atendimento '+br(p.pnot):''}.`)]:[]),
+   H('3. Atividades realizadas no período'),
+   ...m.ativ.map(a=>new D.Paragraph({children:[T(a)],bullet:{level:0},spacing:{after:80}})),
+   H('4. Indicadores de acompanhamento'),
+   Pg([T('Valores medidos em campo no período. Ajuste os indicadores ao roteiro exigido pelo órgão.',{it:true,size:18,color:'5B6B64'})]),
+   tbl([hd(['Indicador','Unidade','Valor medido','Observação']),...m.ind.map(([i,u])=>[i,u,'[valor]','[observação]'])]),
+   H('5. Registro fotográfico'),
+   tbl([[ '[Foto 1]\n\nLegenda, data e coordenadas','[Foto 2]\n\nLegenda, data e coordenadas'],['[Foto 3]\n\nLegenda, data e coordenadas','[Foto 4]\n\nLegenda, data e coordenadas']]),
+   H('6. Conclusão e próximas ações'),
+   Pg('[Situação geral da área no período, pendências e ações previstas até o próximo relatório.]'),
+   H('7. Responsável técnico'),
+   kv([['Nome',''],['Formação e registro profissional',''],['ART nº',''],['Local e data','Pereira Barreto/Jaboticabal, ____/____/______']]),
+   Pg('',{after:480}),Pg('______________________________________',{align:D.AlignmentType.CENTER,after:40}),Pg('Assinatura do responsável técnico',{align:D.AlignmentType.CENTER})];
+  const doc=new D.Document({creator:'Painel de TCRA – Meio Ambiente',title:`${r.tit} – TCRA ${p.tcra} – AIA ${p.aia}`,styles:{default:{document:{run:{font:F,size:21}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},children:kids}]});
+  const blob=await D.Packer.toBlob(doc);const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const safe=s=>String(s||'').replace(/[^\p{L}\p{N} _.-]+/gu,'-').replace(/-+/g,'-').trim();
+  a.download=safe(`${r.tit} TCRA ${p.tcra||'sem TCRA'} AIA ${p.aia} ${(p.prop||'').slice(0,40)} ${br(TODAY).replace(/\//g,'-')}`)+'.docx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  b.textContent='Baixado ✓'}catch(err){b.textContent='Erro: '+err.message}
+ setTimeout(()=>{b.textContent='Baixar Word';b.disabled=false},3000)}
+document.getElementById('dG').addEventListener('click',gerar);
+
+/* tema e guia */
+const tb=document.getElementById('tema');const isDark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Tema claro':'Tema escuro';try{localStorage.setItem('painelTCRATema',t)}catch(e){}};
+try{const t=localStorage.getItem('painelTCRATema');if(t)setT(t);else tb.textContent=isDark()?'Tema claro':'Tema escuro'}catch(e){}
+tb.addEventListener('click',()=>setT(isDark()?'light':'dark'));
+const TS=[['#tabs','visao','Quatro páginas','Use os botões coloridos: Visão geral, Agenda de entregas, Por propriedade e Lista completa.'],
+ ['.fb','visao','Filtros','Escolha unidade, situação, órgão, compromisso, responsável, município ou ano. Os filtros valem para todas as páginas.'],
+ ['#kp','visao','Números principais','Clique num cartão: atrasados e "vencem em 60 dias" abrem a agenda; os outros viram filtro.'],
+ ['#cV','visao','Vencimentos por mês','Cada coluna é um mês; a vermelha junta o que já venceu. Clique para ver os relatórios na agenda.'],
+ ['#bk','agenda','Agenda de entregas','Escolha o grupo: atrasados, vencem em 30 ou 60 dias, todos os pendentes ou entregues.'],
+ ['#tB','agenda','Gerar relatório','Em cada relatório pendente, o botão Gerar relatório baixa um Word com os dados das listas já preenchidos, no modelo do órgão e do compromisso.'],
+ ['#pp','propriedades','Por propriedade','Cada fazenda com seus processos, área e próximo prazo. Bordas vermelhas têm relatório atrasado.'],
+ ['#tL','lista','Lista completa','Clique no AIA para abrir o processo no SharePoint. Clique no título da coluna para ordenar.']];
+let ti=0;const tov=document.getElementById('tov'),thl=document.getElementById('thl'),tcd=tov.querySelector('.tcd');
+function tPos(){const el=document.querySelector(TS[ti][0]);if(!el)return;const r=el.getBoundingClientRect(),pd=6;Object.assign(thl.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+pd*2+'px',height:Math.min(r.height,innerHeight*.6)+pd*2+'px'});const ch=tcd.offsetHeight,below=r.top+Math.min(r.height,innerHeight*.6)+18;tcd.style.top=(below+ch<innerHeight?below:Math.max(12,r.top-ch-18))+'px';tcd.style.left=Math.max(12,Math.min(r.left,innerWidth-tcd.offsetWidth-12))+'px'}
+function tGo(i){ti=i;const [s,v,h,x]=TS[i];if(st.view!==v)location.hash=v;document.getElementById('tSt').textContent=`Passo ${i+1} de ${TS.length}`;document.getElementById('tTi').textContent=h;document.getElementById('tTx').textContent=x;document.getElementById('tB').disabled=!i;document.getElementById('tN').textContent=i===TS.length-1?'Concluir':'Próximo';if(s==='.fb'&&innerWidth<=760)document.getElementById('fr').classList.remove('hide');setTimeout(()=>{const el=document.querySelector(s);if(el){const r=el.getBoundingClientRect();scrollBy({top:r.top-innerHeight*.25,behavior:'instant'})}tPos()},80)}
+function tOpen(){tov.classList.add('on');tGo(0);document.getElementById('tN').focus()}
+function tClose(){tov.classList.remove('on');try{localStorage.setItem('painelTCRAGuia','1')}catch(e){}}
+document.getElementById('guia').addEventListener('click',tOpen);document.getElementById('tX').addEventListener('click',tClose);
+document.getElementById('tB').addEventListener('click',()=>ti&&tGo(ti-1));document.getElementById('tN').addEventListener('click',()=>ti<TS.length-1?tGo(ti+1):tClose());
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(tov.classList.contains('on'))tClose();else fecha()}if(!tov.classList.contains('on'))return;if(e.key==='ArrowRight')document.getElementById('tN').click();if(e.key==='ArrowLeft')document.getElementById('tB').click()});
+addEventListener('resize',()=>tov.classList.contains('on')&&tPos());addEventListener('scroll',()=>tov.classList.contains('on')&&tPos(),{passive:true});
+
+if(window.self!==window.top){document.documentElement.classList.add('emb');document.querySelector('.hb .t').insertAdjacentHTML('beforeend','<p style="margin-top:14px;display:flex;gap:8px"><button class="hbtn" onclick="document.getElementById(\'guia\').click()">Como usar</button><button class="hbtn" onclick="document.getElementById(\'tema\').click()">Trocar tema</button></p>')}
+
+function render(){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+st.view));document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+st.view));({visao,agenda,propriedades,lista})[st.view]()}
+function upd(){st.page=0;save();drawOpts();chips();render()}
+function route(){const h=location.hash.slice(1);st.view=['visao','agenda','propriedades','lista'].includes(h)?h:'visao';render()}
+addEventListener('hashchange',()=>{route();if(!tov.classList.contains('on'))document.getElementById('tabs').scrollIntoView({block:'start'})});
+const nt=document.getElementById('nt');document.getElementById('chips').innerHTML='<span class="cnt">Carregando…</span>';
+carregar().then(()=>{const c=CARGA?new Date(CARGA):null;nt.textContent=`Dados das listas TCRA - Processos e TCRA - Relatórios: ${P.length} processos e ${R.length} relatórios, copiados em ${c?c.toLocaleDateString('pt-BR')+' às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}. A cópia é atualizada todo dia de manhã.`;drawOpts();chips();route()})
+ .catch(e=>{nt.textContent='Não foi possível carregar os dados ('+e.message+'). Tente recarregar a página.';document.getElementById('chips').innerHTML='<span class="al">Sem dados</span>'});
+let seen=0;try{seen=localStorage.getItem('painelTCRAGuia')}catch(e){}if(!seen)setTimeout(tOpen,800);
+}
+</script>
+</body>
+</html>
