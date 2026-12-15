@@ -340,18 +340,43 @@ document.getElementById('cp').addEventListener('click',async e=>{const q=v=>'"'+
  const t=['ID;AIA;Unidade;Processo;Ano;TCRA;Data TCRA;Propriedade;Código;Município;Órgão;Compromisso;Área (ha);Mudas;Situação;Responsável;Próximo relatório'].concat(sorted().map(x=>[x.id,x.aia,x.u,x.proc,x.ano,x.tcra,br(x.dtcra),x.prop,x.cod,x.mun,x.o,x.c,x.area==null?'':String(x.area).replace('.',','),x.mudas??'',x.s,x.p,br(nxt(x))].map(q).join(';'))).join('\n');
  try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado – cole no Excel'}catch(err){e.target.textContent='Não foi possível copiar'}setTimeout(()=>e.target.textContent='Copiar tabela (CSV)',2500)});
 
-/* ===== modelos de relatório (provisórios) ===== */
+const LOGO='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';
+/* ===== relatório técnico e fotográfico de acompanhamento (modelo da equipe: SEMIL.032377/2024-21) ===== */
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const UNID={
+ PB:{cid:'Pereira Barreto',tx:'Usina Santa Adélia S/A, sociedade anônima fechada, com filial estabelecida no município de Pereira Barreto/SP, na Rodovia SP-310, KM 643, s/n, caixa postal nº 81, Zona Rural, CEP: 15378-899, inscrita sob o CNPJ/MF nº 50.376.938/0009-36 e Inscrição Estadual nº 522.095.160.110',cnpj:'50.376.938/0009-36',end:'Rodovia SP-310, km 643, CEP 15378-899, no município de Pereira Barreto/SP',
+  rt:{nome:'Weslei Brito Barroquela',ass:'Weslei Barroquela',cargo:'Supervisor de Meio Ambiente',linhas:[['Nome','Weslei Brito Barroquela;'],['CPF','[CPF];'],['Endereço','Rodovia SP 310, Km 643, s/n, Caixa postal 81, zona rural;'],['CEP','15378-899;'],['Município/UF','Pereira Barreto/SP'],['Contato','(18) 3704-8021;'],['e-mail','wbarroquela@usinasantaadelia.com.br;'],['Nº Registro no CRBio','074952/01D.']]}},
+ JB:{cid:'Jaboticabal',tx:'Usina Santa Adélia S/A, sociedade anônima fechada, estabelecida no município de Jaboticabal/SP, na Rodovia SP-326, KM 332, s/n, caixa postal nº 54, Zona Rural, CEP: 14870-970, inscrita sob o CNPJ/MF nº 50.376.938/0001-89 e Inscrição Estadual nº 391.002.779.114',cnpj:'50.376.938/0001-89',end:'Rodovia SP-326, km 332, CEP 14870-970, no município de Jaboticabal/SP'},
+ PI:{cid:'[município]',tx:'Usina Santa Adélia S/A, sociedade anônima fechada, com filial estabelecida no município de [município]/[UF], [endereço da unidade Pioneiros], inscrita sob o CNPJ/MF nº [CNPJ] e Inscrição Estadual nº [IE]',cnpj:'[CNPJ]',end:'[endereço da unidade Pioneiros]'}};
+const ESTATUTO=', com seu Estatuto Social consolidado, aprovado conforme ATA da Reunião do Conselho de Administração, realizada em 04 de junho de 2024, registrada na Junta Comercial do Estado de São Paulo – JUCESP sob o nº. 2.412/21-4, em 07 de janeiro de 2021.';
+function destino(p){const o=(p.o||'').toUpperCase();
+ if(o==='CFB'||o.includes('SEMIL'))return p.u==='PB'?['SECRETARIA DE MEIO AMBIENTE, INFRAESTRUTURA E LOGÍSTICA','DIRETORIA DE PROTEÇÃO E FISCALIZAÇÃO AMBIENTAL','SEMIL-SMA-DPFA-CFGP-DvTR-2','Rua Tenente Alcides Teodoro dos Santos, 260 - Bairro Aviação','Araçatuba/SP - CEP: 16055557']
+  :['SECRETARIA DE MEIO AMBIENTE, INFRAESTRUTURA E LOGÍSTICA','DIRETORIA DE PROTEÇÃO E FISCALIZAÇÃO AMBIENTAL','[setor responsável – DvTR]','[endereço]','[cidade]/SP - CEP: [CEP]'];
+ if(o==='CETESB')return['CETESB – COMPANHIA AMBIENTAL DO ESTADO DE SÃO PAULO','[Agência Ambiental de ...]','[endereço]','[cidade]/SP - CEP: [CEP]'];
+ return[(p.o||'[ÓRGÃO]').toUpperCase(),'[setor responsável]','[endereço]','[cidade]/SP - CEP: [CEP]']}
+const ORD=['primeiro','segundo','terceiro','quarto','quinto','sexto','sétimo','oitavo','nono','décimo','décimo primeiro','décimo segundo','décimo terceiro','décimo quarto','décimo quinto'];
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function modelo(p){const o=(p.o||'').toUpperCase(),c=norm(p.c);
  const tipo=c.includes('reflorest')?'refl':c.includes('regenera')?'regen':c.includes('aceiro')?'aceiro':'geral';
- const org=o==='CETESB'?'CETESB':o==='CFB'?'CFB':'OUTRO';
+ const org=o==='CETESB'?'CETESB':(o==='CFB'||o.includes('SEMIL'))?'SEMIL (CFB)':(p.o||'Outro órgão');
  const nome={refl:'Reflorestamento',regen:'Regeneração natural',aceiro:'Manutenção de aceiros',geral:'Modelo geral'}[tipo];
- const ativ={refl:['Preparo do solo e combate a formigas: [datas e áreas]','Plantio e replantio: [quantidade de mudas, espécies, data]','Coroamento e controle de gramíneas invasoras: [frequência e método]','Adubação de cobertura: [produto, dose, data]','Cercamento e manutenção de aceiros: [extensão e data]'],
-  regen:['Isolamento da área (cerca) e retirada de fatores de degradação: [descrever]','Condução da regeneração: coroamento e controle de gramíneas: [frequência e método]','Enriquecimento com mudas, se houve: [quantidade e espécies]','Manutenção de aceiros: [extensão e data]'],
-  aceiro:['Extensão de aceiros mantidos: [metros]','Datas das manutenções no período: [datas]','Método: [roçada mecânica, gradagem, manual]','Ocorrência de fogo no período: [sim/não e detalhes]'],
-  geral:['Ações executadas no período para cumprir o compromisso: [descrever]','Documentos protocolados no órgão: [números e datas]']}[tipo];
- const ind=(tipo==='refl'||tipo==='regen')?[['Cobertura do solo com vegetação nativa','%'],['Densidade de indivíduos nativos regenerantes','ind/ha'],['Número de espécies nativas regenerantes','espécies'],['Mortalidade das mudas no período','%'],['Mudas replantadas no período','mudas']]:tipo==='aceiro'?[['Extensão de aceiros mantida','m'],['Manutenções realizadas no período','vezes']]:[['Indicador exigido pelo órgão','[unidade]']];
- return {key:org+'-'+tipo,org,tipo,nome:(org==='OUTRO'?(p.o||'Outro órgão'):org)+' · '+nome,ativ,ind}}
+ return {key:org+'-'+tipo,org,tipo,nome:org+' · '+nome}}
+const ACEIRO='A implantação e a manutenção dos aceiros foi, e está sendo, realizada com o auxílio de equipamento de grande porte (motoniveladora), cuja lâmina promove a remoção da cobertura vegetal superficial e sua incorporação ao solo, eliminando o material combustível (vegetação) sobre os carreadores. Os aceiros foram implantados ao longo de toda a propriedade onde há o cultivo de cana-de-açúcar, com o objetivo de estabelecer barreiras preventivas contra a propagação de incêndios nos talhões de cana, promovendo o isolamento de fragmentos de vegetação nativa inseridos na propriedade, bem como das Áreas de Preservação Permanente (APPs) e da Reserva Legal.';
+function atividades(m,p,tc){const t=`Em vistoria técnica (in loco) realizada na área compromissada objeto do Termo de Compromisso de Recuperação Ambiental (TCRA) nº ${tc}`;
+ if(m.tipo==='regen')return[t+', constatou-se o isolamento e a cessação das atividades que deram origem ao dano ambiental, bem como a eliminação dos fatores de degradação que poderiam comprometer o processo de regeneração natural da vegetação nativa.',
+  'Verificou-se que as áreas permanecem em condição de pousio, isoladas para impedir o acesso de animais de interesse econômico, favorecendo o estabelecimento e a evolução da regeneração vegetal. Constatou-se, ainda, a implantação e a manutenção de aceiros para prevenção e controle da propagação de incêndios florestais, bem como a realização do controle de espécies exóticas invasoras sempre que identificada a necessidade, de modo a minimizar a competição com as espécies nativas em regeneração e assegurar a efetividade das ações de recuperação ambiental.',ACEIRO];
+ if(m.tipo==='refl')return[t+`, constatou-se o plantio de ${p.mudas?nf(p.mudas)+' mudas':'[quantidade] mudas'} de espécies nativas regionais na área compromissada, bem como o isolamento e a cessação das atividades que deram origem ao dano ambiental.`,
+  'No período, foram executadas as atividades de manutenção do plantio: coroamento das mudas, controle de formigas cortadeiras, controle de gramíneas exóticas invasoras e replantio das falhas ([quantidade] mudas, em [mês/ano]), de modo a reduzir a competição e assegurar o desenvolvimento das espécies nativas. [Descrever adubação de cobertura, irrigação ou outras ações, se houver.]',
+  'A área permanece isolada para impedir o acesso de animais de interesse econômico, e foram mantidos os aceiros para prevenção e controle da propagação de incêndios.',ACEIRO];
+ if(m.tipo==='aceiro')return[t+', constatou-se a manutenção dos aceiros previstos no termo, em extensão aproximada de [metros] metros, com manutenções realizadas em [datas].',ACEIRO,'No período, [não houve / houve] ocorrência de incêndio na propriedade. [Descrever, se houver.]'];
+ return[t+', constatou-se [descrever as ações executadas no período para cumprir o compromisso].','[Descrever os documentos protocolados no órgão no período, com números e datas.]']}
+function caracter(p){const mu=p.mun||'[município]';
+ if(norm(mu)==='pereira barreto')return['A propriedade rural denominada '+(p.prop||'[propriedade]')+' está localizada na zona rural do município de Pereira Barreto/SP, na porção do território inserida na Unidade de Gerenciamento de Recursos Hídricos do Baixo Tietê (UGRHI 19). Ressalta-se que o município de Pereira Barreto abrange duas Unidades de Gerenciamento de Recursos Hídricos, sendo elas a UGRHI 19 – Baixo Tietê e a UGRHI 18 – São José dos Dourados, estando a área objeto deste estudo situada na UGRHI [19].',
+  'De acordo com o Inventário Florestal do Estado de São Paulo – 2020, o município de Pereira Barreto possui área territorial de 97.884 ha, dos quais aproximadamente 7.126 ha são recobertos por vegetação nativa, correspondendo a cerca de 7,3% da área total do município.',
+  'Conforme a Resolução SMA nº 146/2017, que estabelece os limites dos biomas no Estado de São Paulo, o município de Pereira Barreto/SP está integralmente inserido no Bioma Mata Atlântica.'];
+ return['A propriedade rural denominada '+(p.prop||'[propriedade]')+' está localizada na zona rural do município de '+mu+'/SP, na porção do território inserida na Unidade de Gerenciamento de Recursos Hídricos [nome] (UGRHI [nº]).',
+  'De acordo com o Inventário Florestal do Estado de São Paulo – 2020, o município de '+mu+' possui área territorial de [área] ha, dos quais aproximadamente [área] ha são recobertos por vegetação nativa, correspondendo a cerca de [%]% da área total do município.',
+  'Conforme a Resolução SMA nº 146/2017, que estabelece os limites dos biomas no Estado de São Paulo, o município de '+mu+'/SP está inserido no Bioma [Mata Atlântica / Cerrado].']}
 function periodo(p,r){if(!p.dtcra||!r.num)return null;const d=new Date(p.dtcra+'T12:00:00'),a=new Date(d),b=new Date(d);a.setFullYear(d.getFullYear()+r.num-1);b.setFullYear(d.getFullYear()+r.num);const f=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear();return f(a)+' a '+f(b)}
 let cur=null;
 function abrir(rid){const r=R.find(x=>x.id===rid),p=r&&PM[r.pid];if(!p)return;const m=modelo(p);cur={r,p,m};
@@ -359,7 +384,8 @@ function abrir(rid){const r=R.find(x=>x.id===rid),p=r&&PM[r.pid];if(!p)return;co
  document.getElementById('dS').textContent=`${p.prop||''} · ${UN[p.u]||p.u} · prazo ${br(r.prev)}`;
  const ant=p.rel.filter(x=>x.id!==r.id&&(x.num||0)<(r.num||0));
  document.getElementById('dD').innerHTML=[['TCRA',p.tcra||'—'],['Data do TCRA',br(p.dtcra)],['Período do relatório',periodo(p,r)||'—'],['Órgão',p.o||'—'],['Compromisso',p.c||'—'],['Área e mudas',`${p.area==null?'—':nf(p.area,2)+' ha'} · ${p.mudas==null?'—':nf(p.mudas)+' mudas'}`],['Relatórios anteriores',ant.length?ant.map(x=>`${x.tit}: ${x.ok?(x.ent?'entregue '+br(x.ent):'entregue'):'não entregue'}`).join(' · '):'nenhum']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
- document.getElementById('dM').innerHTML=`<b>Modelo usado: ${esc(m.nome)}</b><ol><li>Identificação (preenchida pelas listas)</li><li>Histórico do processo e entregas anteriores (preenchido)</li><li>Atividades realizadas no período (roteiro de ${m.ativ.length} itens para completar)</li><li>Indicadores de acompanhamento (tabela para completar)</li><li>Registro fotográfico (4 quadros)</li><li>Conclusão e próximas ações</li><li>Responsável técnico e ART</li></ol>`;
+ const falta=[!p.tcra&&'nº do TCRA',!p.proc&&'processo e-Ambiente/SEMIL',!p.c&&'compromisso',!p.area&&'área do compromisso'].filter(Boolean);
+ document.getElementById('dM').innerHTML=`<b>Relatório técnico e fotográfico – ${esc(m.nome)}</b><ol><li>Ofício ao órgão, com referência ao TCRA e ao processo</li><li>Capa e índice</li><li>Introdução, objetivo e dados do interessado e da propriedade</li><li>Caracterização, croqui de acesso e mapa de localização</li><li>Descrição das atividades (texto de ${esc(m.nome.split(' · ')[1].toLowerCase())})</li><li>Relatório fotográfico (4 quadros)</li><li>Responsável técnico e assinatura</li></ol><p class="sub">Os trechos em amarelo no Word são para completar ou conferir.${falta.length?' <b>Faltam na lista:</b> '+esc(falta.join(', '))+' – sairão em amarelo.':''}</p>`;
  document.getElementById('dlg').classList.add('on');document.getElementById('dG').focus()}
 const fecha=()=>document.getElementById('dlg').classList.remove('on');
 document.getElementById('dX').addEventListener('click',fecha);
@@ -367,44 +393,80 @@ document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dl
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)abrir(+b.dataset.g)});
 const loadDocx=()=>window.docx?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';s.onload=ok;s.onerror=()=>no(new Error('não carregou a biblioteca do Word'));document.head.appendChild(s)});
 async function gerar(){const b=document.getElementById('dG');b.textContent='Gerando…';b.disabled=true;
- try{await loadDocx();const D=window.docx,{r,p,m}=cur;const F='Open Sans',G='07583C';
-  const T=(t,o={})=>new D.TextRun({text:String(t),font:F,size:o.size||21,bold:o.bold,color:o.color,italics:o.it});
-  const Pg=(t,o={})=>new D.Paragraph({children:Array.isArray(t)?t:[T(t,o)],spacing:{after:o.after??120},alignment:o.align});
-  const H=t=>new D.Paragraph({children:[T(t,{bold:true,size:26,color:G})],spacing:{before:280,after:120}});
-  const bd={top:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},bottom:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},left:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'},right:{style:D.BorderStyle.SINGLE,size:4,color:'BFC9C4'}};
-  const cell=(t,o={})=>new D.TableCell({children:[new D.Paragraph({children:String(t).split('\n').map((s,i)=>new D.TextRun({text:s,font:F,size:20,bold:o.bold,break:i?1:0})),spacing:{after:40}})],shading:o.fill?{fill:o.fill,type:D.ShadingType.CLEAR,color:'auto'}:undefined,borders:bd,width:o.w?{size:o.w,type:D.WidthType.PERCENTAGE}:undefined,margins:{top:60,bottom:60,left:100,right:100}});
-  const tbl=(rows,w)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:rows.map((rw,i)=>new D.TableRow({children:rw.map((c,j)=>cell(c,{bold:rw.hd,fill:rw.hd?'E6F2DC':(w&&j===0?'F3F5F3':undefined),w:w?w[j]:undefined}))}))});
-  const kv=a=>tbl(a.map(([k,v])=>[k,v||'[completar]']),[34,66]);
-  const per=periodo(p,r);const ant=p.rel.filter(x=>x.id!==r.id&&(x.num||0)<(r.num||0)).sort((a,b)=>(a.num||0)-(b.num||0));
-  const orgNome={CETESB:'CETESB – Companhia Ambiental do Estado de São Paulo',CFB:'CFB'}[m.org]||(p.o||'[órgão]');
-  const hd=rw=>Object.assign(rw,{hd:true});
-  const kids=[
-   Pg([T('MODELO PROVISÓRIO – estrutura de exemplo, a ajustar com os relatórios reais de cada órgão. Revise todos os campos antes de protocolar.',{it:true,size:16,color:'DF4636'})]),
-   Pg([T('USINA SANTA ADÉLIA S/A',{bold:true,size:20,color:G})],{after:40}),
-   Pg([T(`${r.tit||'Relatório'} anual de acompanhamento do TCRA`,{bold:true,size:34})],{after:60}),
-   Pg([T(`${m.nome} · Ref.: TCRA nº ${p.tcra||'[nº]'} – AIA nº ${p.aia||'[nº]'}`,{size:20,color:'5B6B64'})],{after:240}),
-   Pg(`Ao(À) ${orgNome}`),
-   Pg(`Processo: ${p.proc||'[nº do processo]'}`,{after:240}),
-   H('1. Identificação'),
-   kv([['Empreendedor','Usina Santa Adélia S/A – '+(UN[p.u]||p.u||'[unidade]')],['Propriedade',p.prop],['Código da propriedade',p.cod],['Município',p.mun],['Auto de infração (AIA)',p.aia],['Processo',p.proc],['Artigo / resolução',p.art],['TCRA',p.tcra],['Data de firmamento do TCRA',p.dtcra?br(p.dtcra):''],['Compromisso',p.c],['Área do compromisso',p.area==null?'':nf(p.area,2)+' ha'],['Mudas previstas',p.mudas==null?'':nf(p.mudas)],['Relatório',`${r.tit}${per?' – período de '+per:''}`],['Prazo de entrega',br(r.prev)]]),
-   H('2. Histórico do processo'),
-   Pg(p.desc?`Objeto do auto: ${p.desc}`:'Objeto do auto: [descrever]'),
-   Pg(ant.length?'Relatórios anteriores entregues neste TCRA:':'Este é o primeiro relatório deste TCRA.'),
-   ...(ant.length?[tbl([hd(['Relatório','Data prevista','Entrega','Protocolo']),...ant.map(x=>[x.tit,br(x.prev),x.ok?(x.ent?br(x.ent):'entregue (data não registrada)'):'não entregue',x.prot||'—'])])]:[]),
-   ...(p.notif?[Pg(`Notificação recebida: ${p.notif}${p.dnot?' em '+br(p.dnot):''}${p.pnot?', prazo de atendimento '+br(p.pnot):''}.`)]:[]),
-   H('3. Atividades realizadas no período'),
-   ...m.ativ.map(a=>new D.Paragraph({children:[T(a)],bullet:{level:0},spacing:{after:80}})),
-   H('4. Indicadores de acompanhamento'),
-   Pg([T('Valores medidos em campo no período. Ajuste os indicadores ao roteiro exigido pelo órgão.',{it:true,size:18,color:'5B6B64'})]),
-   tbl([hd(['Indicador','Unidade','Valor medido','Observação']),...m.ind.map(([i,u])=>[i,u,'[valor]','[observação]'])]),
-   H('5. Registro fotográfico'),
-   tbl([[ '[Foto 1]\n\nLegenda, data e coordenadas','[Foto 2]\n\nLegenda, data e coordenadas'],['[Foto 3]\n\nLegenda, data e coordenadas','[Foto 4]\n\nLegenda, data e coordenadas']]),
-   H('6. Conclusão e próximas ações'),
-   Pg('[Situação geral da área no período, pendências e ações previstas até o próximo relatório.]'),
-   H('7. Responsável técnico'),
-   kv([['Nome',''],['Formação e registro profissional',''],['ART nº',''],['Local e data','Pereira Barreto/Jaboticabal, ____/____/______']]),
-   Pg('',{after:480}),Pg('______________________________________',{align:D.AlignmentType.CENTER,after:40}),Pg('Assinatura do responsável técnico',{align:D.AlignmentType.CENTER})];
-  const doc=new D.Document({creator:'Painel de TCRA – Meio Ambiente',title:`${r.tit} – TCRA ${p.tcra} – AIA ${p.aia}`,styles:{default:{document:{run:{font:F,size:21}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},children:kids}]});
+ try{await loadDocx();const D=window.docx,{r,p,m}=cur;const F='Arial',SZ=21;
+  const U=UNID[p.u]||UNID.PI;const AL=D.AlignmentType;
+  const logo=Uint8Array.from(atob(LOGO),c=>c.charCodeAt(0));
+  /* texto com [marcadores] em amarelo */
+  const runs=(t,o={})=>String(t).split(/(\[[^\]]*\])/).filter(Boolean).map(s=>new D.TextRun({text:s,font:F,size:o.size||SZ,bold:o.bold,italics:o.it,underline:o.u?{}:undefined,color:o.color,highlight:s.startsWith('[')?'yellow':undefined}));
+  const P=(t,o={})=>new D.Paragraph({children:Array.isArray(t)?t:runs(t,o),alignment:o.align??AL.JUSTIFIED,spacing:{after:o.after??160,before:o.before||0,line:o.line||276},indent:o.ind?{left:o.ind}:undefined,keepNext:o.keep,pageBreakBefore:o.pb});
+  const H1=(t,o={})=>new D.Paragraph({children:runs(t,{bold:true}),heading:D.HeadingLevel.HEADING_1,spacing:{before:o.before??240,after:160},keepNext:true,pageBreakBefore:o.pb});
+  const H2=t=>new D.Paragraph({children:runs(t,{}),heading:D.HeadingLevel.HEADING_2,spacing:{before:120,after:120},indent:{left:360},keepNext:true});
+  const v=(x,f)=>x==null||x===''?`[${f}]`:String(x);
+  const none={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'},nb={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  const box=(alt,txt)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[new D.TableRow({height:{value:alt,rule:D.HeightRule.EXACT},children:[new D.TableCell({verticalAlign:D.VerticalAlign.CENTER,borders:{top:{style:D.BorderStyle.DASHED,size:6,color:'9AA6A0'},bottom:{style:D.BorderStyle.DASHED,size:6,color:'9AA6A0'},left:{style:D.BorderStyle.DASHED,size:6,color:'9AA6A0'},right:{style:D.BorderStyle.DASHED,size:6,color:'9AA6A0'}},children:[P(txt,{align:AL.CENTER,after:0,color:'6B7A73'})]})]})]});
+  const cap=(t,o={})=>P(t,{align:AL.CENTER,size:18,bold:o.bold,after:o.after??80,before:60});
+  const fig=(n,leg,alt,txt)=>[box(alt,txt),cap(`Figura ${n} – ${leg}`,{bold:false})];
+  const per=periodo(p,r),n=r.num||1,ordn=ORD[n-1]||(n+'º');const tc=v(p.tcra,'nº do TCRA');
+  const proc=[p.aia?'SIOPM-AIA nº '+p.aia:'',p.proc&&p.proc!==p.aia?p.proc:''].filter(Boolean).join('; ')||'[nº do processo]';
+  const procCurto=p.proc&&p.proc!==p.aia?p.proc:(p.aia||'[nº do processo]');
+  const hoje=new Date(TODAY+'T12:00:00');const dataExt=`${hoje.getDate()} de ${MES[hoje.getMonth()]} de ${hoje.getFullYear()}`;
+  const unidNome={PB:'Unidade Pereira Barreto/SP',JB:'Unidade Jaboticabal/SP',PI:'Unidade Pioneiros'}[p.u]||'[unidade]';
+  const ass=(U.rt?[U.rt.ass,U.rt.cargo]:['[Nome]','[Cargo]']);
+  const assin=()=>[P('',{after:600}),P('________________________',{align:AL.CENTER,after:0}),P('Usina Santa Adélia S/A',{align:AL.CENTER,bold:true,after:0}),P(ass[0],{align:AL.CENTER,after:0}),P(ass[1],{align:AL.CENTER})];
+  /* página 1: ofício */
+  const ref=[['Ref.:',`TCRA nº ${tc}`],['Processo:',proc],['Interessado:',`Usina Santa Adélia S/A – ${unidNome}`],['Assunto:',`Apresentação do ${ordn} relatório técnico e fotográfico de acompanhamento`]];
+  const oficio=[P('À',{bold:true,align:AL.LEFT,after:0}),...destino(p).map((l,i)=>P(l,{bold:i<3,align:AL.LEFT,after:0})),
+   P(`${U.cid}/SP, ${dataExt}`,{align:AL.RIGHT,before:400,after:400}),
+   new D.Table({width:{size:9354,type:D.WidthType.DXA},columnWidths:[1500,5000,2854],layout:D.TableLayoutType.FIXED,borders:nb,rows:ref.map(([a,b])=>new D.TableRow({children:[new D.TableCell({borders:nb,width:{size:1500,type:D.WidthType.DXA},children:[P(a,{bold:true,after:20,align:AL.LEFT})]}),new D.TableCell({borders:nb,width:{size:5000,type:D.WidthType.DXA},children:[P(b,{after:20,align:AL.LEFT})]}),new D.TableCell({borders:nb,width:{size:2854,type:D.WidthType.DXA},children:[P('',{after:0})]})]}))}),
+   P('',{after:200}),
+   new D.Paragraph({alignment:AL.JUSTIFIED,spacing:{after:200,line:276},indent:{firstLine:709},children:[...runs('A Usina Santa Adélia S/A',{bold:true}),...runs(`, inscrita no CNPJ nº ${U.cnpj}, localizada na ${U.end}, vem, respeitosamente, à presença de Vossa Senhoria apresentar o `),...runs(`${ordn[0].toUpperCase()+ordn.slice(1)} Relatório Técnico e Fotográfico de Acompanhamento`,{bold:true}),...runs(`, em atendimento às obrigações previstas no TCRA nº ${tc}, com a finalidade de demonstrar as ações executadas e a evolução das atividades de recuperação ambiental previstas no referido termo.`)]}),
+   new D.Paragraph({alignment:AL.JUSTIFIED,spacing:{after:300,line:276},indent:{firstLine:709},children:runs('Aproveita a oportunidade para renovar os protestos de elevada estima e distinta consideração.')}),
+   P('Atenciosamente,',{align:AL.LEFT,ind:709}),...assin()];
+  /* página 2: capa */
+  const capa=[P('',{after:1200,pb:true}),...['RELATÓRIO TÉCNICO E FOTOGRÁFICO DE ACOMPANHAMENTO','',(p.prop||'[PROPRIEDADE]').toUpperCase(),`TCRA Nº ${tc}`,proc.replace(/; /g,' - ')].map(t=>P(t,{bold:true,align:AL.CENTER,after:40,size:22})),
+   P('',{after:1800}),P('USINA SANTA ADÉLIA S/A',{bold:true,align:AL.CENTER,after:40,size:22}),P(unidNome.toUpperCase(),{bold:true,align:AL.CENTER,after:40,size:22}),
+   P('',{after:3600}),P(`${MES[hoje.getMonth()]}/${hoje.getFullYear()}`,{align:AL.CENTER})];
+  /* página 3: índice */
+  const indice=[P('ÍNDICE',{bold:true,align:AL.CENTER,pb:true}),new D.TableOfContents('Índice',{hyperlink:true,headingStyleRange:'1-2'}),P('[Se o índice estiver vazio, clique com o botão direito sobre ele e escolha Atualizar campo.]',{size:16,it:true})];
+  const ativ=atividades(m,p,tc);
+  const corpo=[
+   H1('1. INTRODUÇÃO',{pb:true,before:0}),
+   P(`O presente Relatório Técnico e Fotográfico de Acompanhamento foi elaborado em atendimento ao Termo de Compromisso de Recuperação Ambiental (TCRA), firmado no âmbito do Processo ${procCurto}, com o objetivo de documentar a evolução da recuperação ambiental da área compromissada.`),
+   P(`O relatório apresenta as condições atuais da área, as medidas de proteção e manejo adotadas para favorecer ${m.tipo==='refl'?'o desenvolvimento do plantio':m.tipo==='aceiro'?'a prevenção de incêndios':'a regeneração natural da vegetação'}, bem como os registros fotográficos obtidos durante as vistorias de campo, visando demonstrar o cumprimento das obrigações estabelecidas no TCRA e subsidiar o acompanhamento técnico pela Autoridade Ambiental.`),
+   P('Os textos destacados em sublinhado possuem hiperlinks de acesso às respectivas fontes documentais e aos arquivos georreferenciados relacionados às áreas objeto do presente processo, com o objetivo de facilitar a localização, conferência das informações e análise técnica dos documentos apresentados.'),
+   H1('2. OBJETIVO'),
+   new D.Paragraph({alignment:AL.JUSTIFIED,spacing:{after:160,line:276},children:[...runs(`Apresentar o registro das condições atuais da área objeto do Termo de Compromisso de Recuperação Ambiental (TCRA) nº ${tc}, demonstrando a execução e a evolução das ações de recuperação ambiental previstas na área compromissada, abrangendo uma área total de `),...runs(p.area?nf(p.area,2)+' hectares':'[área] hectares',{bold:true}),...runs(` localizada no imóvel rural denominado ${v(p.prop,'propriedade')}, no município de ${v(p.mun,'município')}/SP${per?', referente ao período de '+per:''}.`)]}),
+   H1('3. INFORMAÇÕES DO INTERESSADO E DA PROPRIEDADE'),
+   H2('3.1. Dados do interessado'),P(U.tx+ESTATUTO),
+   H2('3.2. Dados da propriedade'),
+   P(`Imóvel rural denominado ${v(p.prop,'propriedade')}, situado no município de ${v(p.mun,'município')}/SP, área total registrada de [área] ha. SiCAR – Federal nº: [nº do CAR]. Proprietário [nome], com acesso pela [rodovia/estrada e referência], Zona rural, CEP: [CEP], ${v(p.mun,'município')}/SP.`),
+   H1('4. CARACTERIZAÇÃO E LOCALIZAÇÃO DA PROPRIEDADE'),...caracter(p).map(t=>P(t)),
+   ...fig(1,'Resolução SMA 146/2017; Adaptado do Inventário Florestal do Estado de São Paulo (2020)',4300,'[Inserir mapa do bioma e da UGRHI com a área marcada]'),
+   new D.Paragraph({alignment:AL.CENTER,spacing:{after:200},children:[...runs('Fonte: ',{size:18,bold:true}),new D.ExternalHyperlink({link:'https://datageo.ambiente.sp.gov.br',children:[new D.TextRun({text:'DATAGEO/Legislação Ambiental/ Resolução SMA 146/2017',font:F,size:18,bold:true,underline:{},color:'0563C1'})]})]}),
+   H1('5. CROQUI DE ACESSO'),...fig(2,'Croqui de acesso à propriedade',4300,'[Inserir croqui de acesso]'),
+   P(`O imóvel encontra-se em zona rural, no município de ${v(p.mun,'município')}/SP. Trata-se de propriedade rural com atividades agrícolas (cultivo de cana-de-açúcar), localizada sob as coordenadas (GMS) Lat.: [__°__’__”S] e Long.: [__°__’__”W] (Datum SIRGAS 2000).`),
+   H1('6. MAPA DE LOCALIZAÇÃO'),...fig(3,'Mapa de localização da área compromissada',4300,'[Inserir mapa de localização da área compromissada]'),
+   P(`Os arquivos vetoriais georreferenciados da área compromissada, em formato KMZ, encontram-se devidamente anexados aos autos do Processo ${procCurto}, às fls. [__].`),
+   P('Para fins de localização, conferência e melhor análise, a área objeto do presente compromisso encontra-se sob as seguintes coordenadas geográficas (GMS) Latitude [__°__’__”S] e Longitude [__°__’__”W].'),
+   H1('7. DESCRIÇÃO DAS ATIVIDADES'),...ativ.map(t=>P(t)),
+   H1('8. RELATÓRIO FOTOGRÁFICO'),
+   ...[4,5,6,7].flatMap(k=>[box(4500,`[Foto ${k-3} – com data, coordenadas e direção (ex.: GPS Map Camera)]`),cap(`Figura ${k} – [descrição do registro]`,{after:200})]),
+   H1('9. RESPONSÁVEL TÉCNICO',{pb:true,before:0}),
+   ...(U.rt?U.rt.linhas:[['Nome','[nome];'],['CPF','[CPF];'],['Endereço','[endereço];'],['CEP','[CEP];'],['Município/UF','[município/UF]'],['Contato','[telefone];'],['e-mail','[e-mail];'],['Nº Registro no conselho','[registro].']]).map(([a,b])=>new D.Paragraph({spacing:{after:0,line:276},children:[...runs(a+': ',{bold:true}),...runs(b)]})),
+   H1('10. ASSINATURA DO TÉCNICO RESPONSÁVEL',{before:360}),...assin()];
+  const head=new D.Header({children:[new D.Paragraph({alignment:AL.RIGHT,children:[new D.ImageRun({data:logo,transformation:{width:118,height:43}})]})]});
+  const rodTx=(t,o={})=>new D.Paragraph({spacing:{after:0},alignment:o.al,children:[new D.TextRun({text:t,font:F,size:12,color:'555555',bold:o.b})]});
+  const cel=(ls,w,al)=>new D.TableCell({borders:nb,width:{size:w,type:D.WidthType.PERCENTAGE},verticalAlign:D.VerticalAlign.CENTER,children:ls.map((t,i)=>rodTx(t,{b:i===0,al}))});
+  const rod1=new D.Footer({children:[new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},borders:nb,rows:[new D.TableRow({children:[
+   cel(['Jaboticabal','Rodovia SP 326, Km 332.','Caixa Postal 54 – CEP: 14870-970.','Fone: (16) 3209-2000','CNPJ: 50.376.938/0001-89.','IE: 391.002.779.114.'],38),
+   cel(['','www.usinasantaadelia.com.br'],24,AL.CENTER),
+   cel(['Pereira Barreto','Rodovia SP 310, Km 643.','Caixa Postal 81 – CEP: 15370-000.','Fone: (18) 3704-8166','CNPJ: 50.376.938/0009-36.','IE: 522.095.160.110.'],38)]})]})]});
+  const rodN=new D.Footer({children:[new D.Paragraph({alignment:AL.RIGHT,children:[new D.TextRun({children:['Página ',D.PageNumber.CURRENT,' de ',D.PageNumber.TOTAL_PAGES],font:F,size:18})]})]});
+  const doc=new D.Document({creator:'Painel de TCRA – Meio Ambiente',title:`${r.tit} – TCRA ${p.tcra||''} – AIA ${p.aia}`,features:{updateFields:true},
+   styles:{default:{document:{run:{font:F,size:SZ}}},paragraphStyles:[
+    {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:SZ,bold:true,color:'000000'}},
+    {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,run:{font:F,size:SZ,color:'000000'}}]},
+   sections:[{properties:{titlePage:true,page:{margin:{top:1700,bottom:1300,left:1418,right:1134,header:500,footer:400}}},headers:{default:head,first:head},footers:{first:rod1,default:rodN},children:[...oficio,...capa,...indice,...corpo]}]});
   const blob=await D.Packer.toBlob(doc);const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   const safe=s=>String(s||'').replace(/[^\p{L}\p{N} _.-]+/gu,'-').replace(/-+/g,'-').trim();
   a.download=safe(`${r.tit} TCRA ${p.tcra||'sem TCRA'} AIA ${p.aia} ${(p.prop||'').slice(0,40)} ${br(TODAY).replace(/\//g,'-')}`)+'.docx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
