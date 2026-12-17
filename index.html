@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel de TCRA – Meio Ambiente</title>
-<meta name="claude:search" content="Painel dos processos de AIA e TCRA de Meio Ambiente, com filtros por unidade, situação, órgão, compromisso e responsável. Mostra números gerais, a agenda de entregas de relatórios, a situação por propriedade e a lista completa, e gera o rascunho do relatório anual em Word. Visual no estilo de uma página do SharePoint, em verde, laranja e verde-limão.">
+<meta name="claude:search" content="Painel dos processos de AIA e TCRA de Meio Ambiente, com filtros por unidade, situação, órgão, compromisso e tipo de TCRA. Mostra números gerais, a agenda de entregas de relatórios, a situação por propriedade e a lista completa, e gera o rascunho do relatório anual em Word. Visual no estilo de uma página do SharePoint, em verde, laranja e verde-limão.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
 @media(max-width:760px){.suite .s{display:none}}
 </style>
 <div class="suite"><b>SharePoint</b><div class="s">Pesquisar este site</div></div>
-<div class="site"><div class="wrap"><span class="nm">MEIO AMBIENTE</span><nav><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/TCRA_Processos/">Processos</a><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/TCRA_Relatorios/">Relatórios</a><button class="hbtn" id="guia">Como usar</button><button class="hbtn" id="tema">Tema escuro</button></nav></div></div>
+<div class="site"><div class="wrap"><span class="nm">MEIO AMBIENTE</span><nav><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/SitePages/CollabHome.aspx">Página inicial</a><a href="https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FMEIOAMBIENTE-DOC%2FDocumentos%20Compartilhados%2FTCRA-USA">Planilha de TCRA</a><button class="hbtn" id="guia">Como usar</button><button class="hbtn" id="tema">Tema escuro</button></nav></div></div>
 
 <style>
 .hero{padding:24px 0 0}
@@ -55,7 +55,7 @@ h2{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.2}
 <header class="hero wrap"><div class="hb">
 <div class="t"><span class="pill">SSMA - MEIO AMBIENTE</span>
 <h1>AIA e TCRA <span>sob controle.</span></h1>
-<p>Processos, prazos dos relatórios anuais e compromissos de recuperação, lidos das listas de TCRA do site de Meio Ambiente.</p></div>
+<p>TCRAs, prazos de relatórios e notificações e compromissos de recuperação, lidos da planilha de TCRA do Meio Ambiente. Por enquanto só Jaboticabal (JB); PB e PI entram quando a planilha for atualizada.</p></div>
 <div class="art" aria-hidden="true"><svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
 <circle cx="335" cy="52" r="26" fill="#FDB952"/>
 <circle cx="200" cy="130" r="98" fill="none" stroke="#B3DD64" stroke-width="2" stroke-dasharray="3 7"/>
@@ -130,10 +130,10 @@ main{padding:24px 0 48px}
 <h2 id="vt"></h2><p class="sub" id="vs"></p>
 <div class="kp" id="kp"></div>
 <div class="grid">
-<div class="box"><h3>Situação por unidade</h3><p class="sub">Processos no filtro atual · clique para filtrar</p><div class="lg" id="lgS"></div><div id="cU"></div></div>
+<div class="box"><h3>Situação por unidade</h3><p class="sub">TCRAs no filtro atual · clique para filtrar</p><div class="lg" id="lgS"></div><div id="cU"></div></div>
 <div class="box"><h3>Relatórios por mês de vencimento</h3><p class="sub">Não entregues · vermelho = já vencidos · clique para ver na agenda</p><div class="cols" id="cV"></div><div class="xl" id="xV"></div></div>
-<div class="box"><h3>Por compromisso</h3><p class="sub">Processos no filtro atual</p><div id="cC"></div></div>
-<div class="box"><h3>Por órgão</h3><p class="sub">Processos no filtro atual</p><div id="cO"></div></div>
+<div class="box"><h3>Por compromisso</h3><p class="sub">TCRAs no filtro atual</p><div id="cC"></div></div>
+<div class="box"><h3>Por órgão</h3><p class="sub">TCRAs no filtro atual</p><div id="cO"></div></div>
 <div class="box wide"><h3>Área em recuperação por unidade</h3><p class="sub">Reflorestamento e regeneração natural com situação Em andamento (aceiros e autorizações não entram na soma)</p><div id="cA"></div></div>
 </div>
 </section>
@@ -217,7 +217,7 @@ tr:hover td{background:var(--pale)}
 <div id="tL"></div><div class="pg" id="pg"></div>
 </section>
 
-<p class="note" id="nt">Carregando os dados das listas de TCRA…</p>
+<p class="note" id="nt">Carregando os dados da planilha de TCRA…</p>
 </main>
 
 <style>
@@ -256,8 +256,9 @@ tr:hover td{background:var(--pale)}
 <script>
 {
 const SB='https://umpctnchhmyvpjwxllaj.supabase.co',SK='sb_publishable_lxiF04jATB1HMLINX-FvOg_3JOjXxrQ';
-const SITE='https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Lists/';
-const PURL=id=>SITE+'TCRA_Processos/DispForm.aspx?ID='+id,RURL=id=>SITE+'TCRA_Relatorios/DispForm.aspx?ID='+id;
+const PLAN='https://usinasantaadeliacombr.sharepoint.com/sites/MEIOAMBIENTE-DOC/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FMEIOAMBIENTE-DOC%2FDocumentos%20Compartilhados%2FTCRA-USA';
+const PURL=()=>PLAN,RURL=()=>PLAN;
+const UNM={SAJB:'JB',SAPB:'PB',SAPI:'PI'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');const now=new Date();const TODAY=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
 const addD=n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -274,12 +275,14 @@ const vlab=(k,v)=>v===''?'(em branco)':k==='u'?(UN[v]||v):v;
 let P=[],R=[],PM={},CARGA='';
 async function carregar(){
  const h={apikey:SK,Authorization:'Bearer '+SK};
- const [p,r]=await Promise.all(['tcra_processos?select=*&order=id','tcra_relatorios?select=*&order=data_prevista'].map(u=>fetch(SB+'/rest/v1/'+u,{headers:h}).then(x=>{if(!x.ok)throw new Error('Supabase respondeu '+x.status);return x.json()})));
- const s=v=>v==null?'':String(v);
- P=p.map(x=>({id:x.id,aia:s(x.aia),u:s(x.unidade),proc:s(x.e_ambiente),ano:x.ano?String(x.ano):'',dproc:s(x.data_processo),art:s(x.art_resolucao),desc:s(x.descricao),cod:s(x.codigo),prop:s(x.propriedade),mun:s(x.municipio),o:s(x.orgao),tcra:s(x.tcra),dtcra:s(x.data_tcra),pini:s(x.prazo_inicio),pvig:s(x.prazo_vigencia),area:x.area_ha,mudas:x.mudas,c:s(x.compromisso),notif:s(x.notificacao),dnot:s(x.data_rec_notificacao),pnot:s(x.prazo_notificacao),s:s(x.situacao),p:s(x.responsavel),obs:s(x.observacoes),rel:[]}));
+ const [v,old]=await Promise.all(['tcra_v2?select=*&order=ref','tcra_processos?select=aia,tcra,municipio,propriedade'].map(u=>fetch(SB+'/rest/v1/'+u,{headers:h}).then(x=>{if(!x.ok)throw new Error('Supabase respondeu '+x.status);return x.json()})));
+ const s=v=>v==null?'':String(v);const dg=t=>s(t).replace(/\D/g,'');
+ const mm={};old.forEach(o=>{if(o.municipio){if(dg(o.aia))mm['a'+dg(o.aia)]=o.municipio;if(dg(o.tcra))mm['t'+dg(o.tcra)]=o.municipio}});
+ P=v.map(x=>({id:x.ref,aia:s(x.aia),u:UNM[x.unidade]||s(x.unidade),proc:s(x.processo),ano:x.ano?String(x.ano):'',dproc:'',art:'',desc:'',cod:s(x.codigo),prop:s(x.propriedade),mun:mm['a'+dg(x.aia)]||mm['t'+dg(x.tcra)]||'',o:s(x.orgao),tcra:s(x.tcra),dtcra:s(x.data_tcra),pini:s(x.data_tcra),pvig:'',area:x.area_ha,mudas:x.mudas,c:s(x.compromisso),notif:s(x.notificacao),dnot:s(x.data_notificacao),pnot:s(x.prazo),s:s(x.situacao),p:s(x.tipo),sare:s(x.sare),srel:s(x.status_relatorio),pagar:x.valor_pagar,obs:s(x.observacoes),rel:[]}));
  PM={};P.forEach(x=>PM[x.id]=x);
- R=r.map(x=>({id:x.id,pid:x.processo_id,tit:s(x.titulo),num:x.numero,tipo:s(x.tipo),prev:s(x.data_prevista),ent:s(x.data_entrega),prot:s(x.protocolo),ok:!!x.entregue||!!x.data_entrega,obs:s(x.observacao)}));
+ R=P.filter(x=>x.pnot&&x.s!=='Arquivado').map(x=>({id:x.id,pid:x.id,tit:x.notif==='TCRA'?'Relatório do TCRA':x.notif&&x.notif!=='SN'?'Resposta à notificação '+x.notif:'Entrega ao órgão',num:1,tipo:x.notif==='TCRA'?'Relatório anual':x.notif==='SN'?'Notificação sem número':'Resposta a notificação',prev:x.pnot,ent:'',prot:'',ok:/protocolad|entregue|enviad|juntad/i.test(x.obs),obs:x.obs}));
  R.forEach(x=>{const p=PM[x.pid];if(p)p.rel.push(x)});
+ const p=v,r=[];
  CARGA=[...p,...r].reduce((a,x)=>x.carga>a?x.carga:a,'');}
 const relSt=x=>x.ok?'Entregue':!x.prev?'Sem data':x.prev<TODAY?'Atrasado':x.prev<=addD(30)?'Vence em 30 dias':'No prazo';
 const RC={'Entregue':['#07583C','#fff'],'Atrasado':['#DF4636','#fff'],'Vence em 30 dias':['#FDB952'],'No prazo':['#B3DD64'],'Sem data':['#e6f2dc']};
@@ -288,7 +291,7 @@ const stB=(s,m=SC)=>`<span class="st" style="--c:${(m[s]||['#e6f2dc'])[0]};--fc:
 let st={sel:{},q:'',view:'visao',bk:'late',sort:['aia',1],page:0};
 try{const s=JSON.parse(localStorage.getItem('painelTCRA')||'{}');if(s.sel)st.sel=s.sel}catch(e){}
 const save=()=>{try{localStorage.setItem('painelTCRA',JSON.stringify({sel:st.sel}))}catch(e){}};
-const FL=[['u','Unidade'],['s','Situação'],['o','Órgão'],['c','Compromisso'],['p','Responsável'],['mun','Município'],['ano','Ano do AIA']];
+const FL=[['u','Unidade'],['s','Situação'],['o','Órgão'],['c','Compromisso'],['p','Tipo de TCRA'],['mun','Município'],['ano','Ano do AIA']];
 const fr=document.getElementById('fr');
 fr.insertAdjacentHTML('beforeend',FL.map(([k,l])=>`<details class="ms" id="f-${k}"><summary>${l}</summary><div class="pn"><div class="ac"><button data-a="all">Marcar todos</button><button data-a="none">Limpar</button></div><input type="search" placeholder="Procurar" aria-label="Procurar em ${l}"><div class="ops"></div></div></details>`).join(''));
 function match(x,skip){for(const [k] of FL){if(k===skip)continue;const v=st.sel[k];if(v&&v.length&&!v.includes(x[k]))return false}
@@ -307,7 +310,7 @@ document.addEventListener('click',e=>{document.querySelectorAll('.ms[open]').for
 document.getElementById('ft').addEventListener('click',e=>{const h=document.getElementById('fr').classList.toggle('hide');e.target.setAttribute('aria-expanded',!h)});
 function chips(){const c=[];for(const [k,l] of FL)(st.sel[k]||[]).forEach(v=>c.push(`<button class="chip" data-k="${k}" data-v="${esc(v)}">${esc(l)}: ${esc(vlab(k,v))} ✕</button>`));
  if(st.q)c.push(`<button class="chip" data-k="_q">Busca: ${esc(st.q)} ✕</button>`);
- document.getElementById('chips').innerHTML=`<span class="cnt">${rows().length} de ${P.length} processos</span>`+(c.length?c.join('')+'<button class="clr" id="clr">Limpar filtros</button>':'')}
+ document.getElementById('chips').innerHTML=`<span class="cnt">${rows().length} de ${P.length} TCRAs</span>`+(c.length?c.join('')+'<button class="clr" id="clr">Limpar filtros</button>':'')}
 document.getElementById('chips').addEventListener('click',e=>{if(e.target.id==='clr'){st.sel={};st.q='';document.getElementById('q').value='';return upd()}
  const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k==='_q'){st.q='';document.getElementById('q').value=''}else st.sel[b.dataset.k]=st.sel[b.dataset.k].filter(v=>v!==b.dataset.v);upd()});
 const toggle=(k,v)=>{const s=new Set(st.sel[k]||[]);s.has(v)?s.delete(v):s.add(v);st.sel[k]=[...s];upd()};
@@ -321,10 +324,10 @@ const relOf=L=>{const ids=new Set(L.map(x=>x.id));return R.filter(r=>ids.has(r.p
 function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento');
  const late=RR.filter(r=>!r.ok&&r.prev&&r.prev<TODAY),n60=RR.filter(r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60));
  const rec=and.filter(x=>/reflorest|regenera/i.test(x.c)),area=rec.reduce((a,x)=>a+(+x.area||0),0),mud=rec.reduce((a,x)=>a+(+x.mudas||0),0);
- document.getElementById('vt').textContent=`${and.length} processos em andamento, ${late.length} relatórios atrasados`;
- document.getElementById('vs').textContent=late.length?'Os atrasados vindos da planilha precisam ser confirmados pela equipe: se já foram entregues, informe a data e o protocolo na lista de relatórios.':'Nenhum relatório atrasado no filtro atual.';
+ document.getElementById('vt').textContent=`${and.length} TCRAs em andamento, ${late.length} prazos vencidos sem entrega registrada`;
+ document.getElementById('vs').textContent=late.length?'Prazos vencidos de TCRAs em andamento. Se a entrega já foi feita, atualize o Prazo e as Observações na planilha de TCRA.':'Nenhum relatório atrasado no filtro atual.';
  const by=a=>['JB','PB','PI'].map(u=>[u,a.filter(x=>(x.u||PM[x.pid]?.u)===u).length]).filter(x=>x[1]).map(x=>x.join(' ')).join(' · ');
- document.getElementById('kp').innerHTML=[['k1',and.length,'Processos em andamento',by(and),'s','Em andamento'],['k2',late.length,'Relatórios atrasados',by(late),'#a','late'],['k3',n60.length,'Relatórios vencem em 60 dias',by(n60),'#a','60'],['k4',nf(area,1)+' ha','Área em recuperação',nf(mud)+' mudas · '+rec.length+' processos de reflorestamento e regeneração','s','Em andamento']]
+ document.getElementById('kp').innerHTML=[['k1',and.length,'TCRAs em andamento',by(and),'s','Em andamento'],['k2',late.length,'Prazos vencidos',by(late),'#a','late'],['k3',n60.length,'Prazos em até 60 dias',by(n60),'#a','60'],['k4',nf(area,1)+' ha','Área em recuperação',nf(mud)+' mudas · '+rec.length+' TCRAs de reflorestamento e regeneração','s','Em andamento']]
   .map(([c,n,t,s,k,v])=>`<button class="k ${c}" data-kk="${k}" data-kv="${esc(v)}"><b>${n}</b><span>${t}</span><small>${s||'—'}</small></button>`).join('');
  document.getElementById('lgS').innerHTML=SIT.filter(Boolean).map(s=>`<span style="--c:${SC[s][0]}">${s}</span>`).join('')+'<span style="--c:#e6f2dc">Sem situação</span>';
  const us=['JB','PB','PI'].filter(u=>L.some(x=>x.u===u)),top=Math.max(1,...us.map(u=>L.filter(x=>x.u===u).length));
@@ -335,7 +338,7 @@ function visao(){const L=rows(),RR=relOf(L),and=L.filter(x=>x.s==='Em andamento'
  document.getElementById('xV').innerHTML=ks.map(m=>`<span>${m==='atr'?'antes':ymLab(m)}</span>`).join('');
  bars('cC','c',L,{max:10});bars('cO','o',L);
  const ua=['JB','PB','PI'].map(u=>{const a=rec.filter(x=>x.u===u);return [u,a.reduce((s,x)=>s+(+x.area||0),0),a.reduce((s,x)=>s+(+x.mudas||0),0),a.length]}).filter(x=>x[3]);const ta=Math.max(1,...ua.map(x=>x[1]));
- document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} processos</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum reflorestamento ou regeneração em andamento no filtro atual.</p>'}
+ document.getElementById('cA').innerHTML=ua.length?ua.map(([u,a,m,n])=>`<div class="br" data-k="u" data-v="${u}" title="${UN[u]}"><span class="lb">${UN[u]} · ${n} TCRAs</span><span class="tr"><i style="width:${a/ta*100}%;background:#B3DD64"></i></span><span class="n" style="width:auto">${nf(a,1)} ha</span></div><div class="cnt" style="font-size:12px;margin:-2px 0 8px">${nf(m)} mudas</div>`).join(''):'<p class="sub">Nenhum reflorestamento ou regeneração em andamento no filtro atual.</p>'}
 document.getElementById('kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;if(b.dataset.kk==='#a'){st.bk=b.dataset.kv;location.hash='agenda'}else toggle(b.dataset.kk,b.dataset.kv)});
 document.getElementById('cV').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bk=b.dataset.b;location.hash='agenda'}});
 
@@ -345,7 +348,7 @@ const MNL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto
 const ymL=m=>MNL[+m.slice(5,7)-1]+' de '+m.slice(0,4);
 const UCOR=u=>u==='JB'?'#07583C':u==='PB'?'#B3DD64':'#FDB952';
 function procTable(list,dk,dl){if(!list.length)return '<div class="empty">Nada neste mês com os filtros atuais.</div>';
- return `<div class="scroll"><table class="stack"><thead><tr><th>AIA</th><th>Unid.</th><th>Propriedade</th><th>Órgão</th><th>${dl}</th><th>Detalhe</th><th>Situação</th><th>Responsável</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td><a href="${PURL(x.id)}" target="_blank" rel="noopener"><b>${esc(x.aia)}</b></a>${x.proc&&x.proc!==x.aia?'<br><small class="cnt">'+esc(x.proc)+'</small>':''}</td><td>${esc(x.u)}</td><td>${esc(x.prop)}</td><td>${esc(x.o)}</td><td>${br(x[dk])}</td><td>${dk==='dnot'?esc(x.notif||'—')+(x.pnot?'<br><small class="'+(x.pnot<TODAY?'al':'cnt')+'">Prazo de resposta: '+br(x.pnot)+'</small>':''):esc(x.desc||x.art||'—')}</td><td>${stB(x.s)}</td><td>${esc(x.p||'—')}</td><td><a class="ab" href="${PURL(x.id)}" target="_blank" rel="noopener">Abrir</a></td></tr>`).join('')}</tbody></table></div>`}
+ return `<div class="scroll"><table class="stack"><thead><tr><th>AIA</th><th>Unid.</th><th>Propriedade</th><th>Órgão</th><th>${dl}</th><th>Detalhe</th><th>Situação</th><th>Tipo de TCRA</th><th></th></tr></thead><tbody>${list.map(x=>`<tr><td><a href="${PURL(x.id)}" target="_blank" rel="noopener"><b>${esc(x.aia)}</b></a>${x.proc&&x.proc!==x.aia?'<br><small class="cnt">'+esc(x.proc)+'</small>':''}</td><td>${esc(x.u)}</td><td>${esc(x.prop)}</td><td>${esc(x.o)}</td><td>${br(x[dk])}</td><td>${dk==='dnot'?esc(x.notif||'—')+(x.pnot?'<br><small class="'+(x.pnot<TODAY?'al':'cnt')+'">Prazo de resposta: '+br(x.pnot)+'</small>':''):esc(x.desc||x.art||'—')}</td><td>${stB(x.s)}</td><td>${esc(x.p||'—')}</td><td><a class="ab" href="${PURL(x.id)}" target="_blank" rel="noopener">Abrir</a></td></tr>`).join('')}</tbody></table></div>`}
 function destaques(){const L=rows(),RR=relOf(L);
  const ms=document.getElementById('ms'),opts=[];for(let i=12;i>=-35;i--)opts.push(shiftYM(curYM,i));
  if(!st.mes||!opts.includes(st.mes))st.mes=curYM;
@@ -366,11 +369,11 @@ function destaques(){const L=rows(),RR=relOf(L);
  document.getElementById('dEn').textContent=`Relatórios entregues em ${ymL(M)} (${E.length})`;
  document.getElementById('cdE').innerHTML=E.length?E.map(r=>{const p=PM[r.pid]||{};return `<article class="cd" style="border-top-color:${UCOR(p.u)}"><span class="tp">${esc(r.tit)}${r.tipo&&r.tipo!=='Relatório anual'?' · '+esc(r.tipo):''}</span><h4>${esc(p.prop||'—')}</h4>
  <dl><dt>AIA</dt><dd>${esc(p.aia)}</dd><dt>TCRA</dt><dd>${esc(p.tcra||'—')}</dd><dt>Unidade</dt><dd>${esc(UN[p.u]||p.u)}</dd><dt>Órgão</dt><dd>${esc(p.o||'—')}</dd><dt>Prazo</dt><dd>${br(r.prev)}</dd><dt>Entrega</dt><dd>${br(r.ent)}${r.prev&&r.ent>r.prev?' <span class="al">(após o prazo)</span>':''}</dd><dt>Protocolo</dt><dd>${esc(r.prot||'—')}</dd></dl>
- <a href="${RURL(r.id)}" target="_blank" rel="noopener">Abrir no SharePoint</a></article>`}).join(''):'<div class="empty">Nenhuma entrega registrada com data neste mês. Ao registrar a entrega na lista TCRA - Relatórios, preencha a Data de entrega para ela aparecer aqui.</div>';
+ <a href="${RURL(r.id)}" target="_blank" rel="noopener">Abrir a planilha</a></article>`}).join(''):'<div class="empty">A planilha de TCRA não registra a data de entrega; por isso esta parte fica vazia. O que foi entregue aparece nas Observações de cada TCRA.</div>';
  document.getElementById('dTc').textContent=`TCRAs firmados em ${ymL(M)} (${T.length})`;
  document.getElementById('cdT').innerHTML=T.length?T.map(x=>`<article class="cd" style="border-top-color:${UCOR(x.u)}"><span class="tp">${esc(x.c||'Sem compromisso informado')}</span><h4>${esc(x.prop||'—')}</h4>
- <dl><dt>TCRA</dt><dd>${esc(x.tcra||'—')}</dd><dt>AIA</dt><dd>${esc(x.aia)}</dd><dt>Unidade</dt><dd>${esc(UN[x.u]||x.u)}</dd><dt>Órgão</dt><dd>${esc(x.o||'—')}</dd><dt>Firmado em</dt><dd>${br(x.dtcra)}</dd><dt>Área</dt><dd>${x.area==null?'—':nf(x.area,2)+' ha'}${x.mudas?' · '+nf(x.mudas)+' mudas':''}</dd><dt>Situação</dt><dd>${stB(x.s)}</dd>${x.p?`<dt>Responsável</dt><dd>${esc(x.p)}</dd>`:''}</dl>
- <a href="${PURL(x.id)}" target="_blank" rel="noopener">Abrir no SharePoint</a></article>`).join(''):'<div class="empty">Nenhum TCRA firmado neste mês com os filtros atuais.</div>';
+ <dl><dt>TCRA</dt><dd>${esc(x.tcra||'—')}</dd><dt>AIA</dt><dd>${esc(x.aia)}</dd><dt>Unidade</dt><dd>${esc(UN[x.u]||x.u)}</dd><dt>Órgão</dt><dd>${esc(x.o||'—')}</dd><dt>Firmado em</dt><dd>${br(x.dtcra)}</dd><dt>Área</dt><dd>${x.area==null?'—':nf(x.area,2)+' ha'}${x.mudas?' · '+nf(x.mudas)+' mudas':''}</dd><dt>Situação</dt><dd>${stB(x.s)}</dd>${x.p?`<dt>Tipo</dt><dd>${esc(x.p)}</dd>`:''}${x.obs?`<dt>Observações</dt><dd>${esc(x.obs)}</dd>`:''}</dl>
+ <a href="${PURL(x.id)}" target="_blank" rel="noopener">Abrir a planilha</a></article>`).join(''):'<div class="empty">Nenhum TCRA firmado neste mês com os filtros atuais.</div>';
  document.getElementById('dNo').textContent=`Notificações recebidas em ${ymL(M)} (${N.length})`;
  document.getElementById('tNo').innerHTML=procTable(N,'dnot','Recebida em');
  document.getElementById('dAi').textContent=`Novos autos (AIA) em ${ymL(M)} (${A.length})`;
@@ -380,10 +383,10 @@ document.getElementById('mp').addEventListener('click',()=>{const m=shiftYM(st.m
 document.getElementById('mn').addEventListener('click',()=>{const m=shiftYM(st.mes,1);if(m<=shiftYM(curYM,12)){st.mes=m;destaques()}});
 document.getElementById('mini').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();document.querySelector(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}});
 
-const BK=[['late','Atrasados','#DF4636',r=>!r.ok&&r.prev&&r.prev<TODAY],['30','Vencem em 30 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(30)],['60','Vencem em 60 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60)],['open','Todos os pendentes','#B3DD64',r=>!r.ok],['done','Entregues','#07583C',r=>r.ok]];
+const BK=[['late','Atrasados','#DF4636',r=>!r.ok&&r.prev&&r.prev<TODAY],['30','Vencem em 30 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(30)],['60','Vencem em 60 dias','#FDB952',r=>!r.ok&&r.prev>=TODAY&&r.prev<=addD(60)],['open','Todos os pendentes','#B3DD64',r=>!r.ok],['done','Entregues (pelas observações)','#07583C',r=>r.ok]];
 function relTable(list){if(!list.length)return '<div class="empty">Nenhum relatório neste grupo com os filtros atuais.</div>';
- return `<div class="scroll"><table class="stack"><thead><tr><th>Relatório</th><th>AIA</th><th>TCRA</th><th>Propriedade</th><th>Unid.</th><th>Órgão</th><th>Compromisso</th><th>Data prevista</th><th>Situação</th><th>Entrega / protocolo</th><th></th><th></th></tr></thead><tbody>${list.map(r=>{const p=PM[r.pid]||{};const s=relSt(r);
- return `<tr><td><a href="${RURL(r.id)}" target="_blank" rel="noopener"><b>${esc(r.tit)}</b></a>${r.tipo&&r.tipo!=='Relatório anual'?`<br><small class="cnt">${esc(r.tipo)}</small>`:''}</td><td><a href="${PURL(r.pid)}" target="_blank" rel="noopener">${esc(p.aia)}</a></td><td>${esc(p.tcra||'—')}</td><td>${esc(p.prop)}</td><td>${esc(p.u)}</td><td>${esc(p.o)}</td><td>${esc(p.c)}</td><td class="${s==='Atrasado'?'al':''}">${br(r.prev)}</td><td>${stB(s,RC)}</td><td>${r.ent?br(r.ent):''}${r.prot?'<br><small class="cnt">'+esc(r.prot)+'</small>':''}</td><td><a class="ab" href="${RURL(r.id)}" target="_blank" rel="noopener">Abrir</a></td><td>${r.ok?'':`<button class="gb" data-g="${r.id}">Gerar relatório</button>`}</td></tr>`}).join('')}</tbody></table></div>`}
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Relatório</th><th>AIA</th><th>TCRA</th><th>Propriedade</th><th>Unid.</th><th>Órgão</th><th>Compromisso</th><th>Data prevista</th><th>Situação</th><th>Observações</th><th></th><th></th></tr></thead><tbody>${list.map(r=>{const p=PM[r.pid]||{};const s=relSt(r);
+ return `<tr><td><a href="${RURL(r.id)}" target="_blank" rel="noopener"><b>${esc(r.tit)}</b></a>${r.tipo&&r.tipo!=='Relatório anual'?`<br><small class="cnt">${esc(r.tipo)}</small>`:''}</td><td><a href="${PURL(r.pid)}" target="_blank" rel="noopener">${esc(p.aia)}</a></td><td>${esc(p.tcra||'—')}</td><td>${esc(p.prop)}</td><td>${esc(p.u)}</td><td>${esc(p.o)}</td><td>${esc(p.c)}</td><td class="${s==='Atrasado'?'al':''}">${br(r.prev)}</td><td>${stB(s,RC)}</td><td style="min-width:220px"><small>${esc((r.obs||'').length>160?r.obs.slice(0,160)+'…':r.obs||'—')}</small></td><td><a class="ab" href="${RURL(r.id)}" target="_blank" rel="noopener">Abrir</a></td><td>${r.ok?'':`<button class="gb" data-g="${r.id}">Gerar relatório</button>`}</td></tr>`}).join('')}</tbody></table></div>`}
 function agenda(){const RR=relOf(rows());
  document.getElementById('bk').innerHTML=BK.map(([k,l,c,f])=>`<button style="--c:${c}" data-b="${k}" aria-pressed="${st.bk===k}"><b>${RR.filter(f).length}</b><span>${l}</span></button>`).join('');
  let title,list;if(st.bk.startsWith('m')){const m=st.bk.slice(1);list=RR.filter(r=>!r.ok&&r.prev.slice(0,7)===m);title=`Vencem em ${ymLab(m)}`}else{const b=BK.find(x=>x[0]===st.bk)||BK[0];list=RR.filter(b[3]);title=b[1]}
@@ -398,7 +401,7 @@ function propriedades(){const L=rows(),g={};L.forEach(x=>{const k=x.prop||'(sem 
  <button data-prop="${esc(o.k)}">Ver processos desta propriedade</button></article>`).join(''):'<div class="empty">Nenhuma propriedade no filtro atual.</div>'}
 document.getElementById('pp').addEventListener('click',e=>{const b=e.target.closest('[data-prop]');if(b){st.q=b.dataset.prop;document.getElementById('q').value=st.q;location.hash='lista';upd()}});
 
-const COLS=[['aia','AIA'],['u','Unid.'],['tcra','TCRA'],['prop','Propriedade'],['mun','Município'],['o','Órgão'],['c','Compromisso'],['area','Área (ha)'],['dtcra','Data do TCRA'],['nx','Próximo relatório'],['s','Situação'],['p','Responsável']];
+const COLS=[['aia','AIA'],['u','Unid.'],['tcra','TCRA'],['prop','Propriedade'],['mun','Município'],['o','Órgão'],['c','Compromisso'],['area','Área (ha)'],['dtcra','Data do TCRA'],['nx','Próximo relatório'],['s','Situação'],['p','Tipo de TCRA']];
 const nxt=x=>{const r=x.rel.filter(r=>!r.ok&&r.prev).sort((a,b)=>a.prev.localeCompare(b.prev))[0];return r?r.prev:''};
 const PS=50;
 function sorted(){const [k,d]=st.sort;const val=x=>k==='nx'?nxt(x):k==='area'?(x.area==null?'':String(1e6+ +x.area).padStart(12,'0')):x[k];return rows().sort((a,b)=>{const x=val(a)||'',y=val(b)||'';if(!x&&y)return 1;if(x&&!y)return -1;return String(x).localeCompare(String(y),'pt',{numeric:true})*d})}
@@ -410,7 +413,7 @@ function lista(){const L=sorted(),pages=Math.max(1,Math.ceil(L.length/PS));if(st
 document.getElementById('tL').addEventListener('click',e=>{const h=e.target.closest('th[data-s]');if(!h)return;const k=h.dataset.s;st.sort=[k,st.sort[0]===k?-st.sort[1]:1];st.page=0;lista()});
 document.getElementById('pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.page+=+b.dataset.p;lista();document.getElementById('v-lista').scrollIntoView()}});
 document.getElementById('cp').addEventListener('click',async e=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const t=['ID;AIA;Unidade;Processo;Ano;TCRA;Data TCRA;Propriedade;Código;Município;Órgão;Compromisso;Área (ha);Mudas;Situação;Responsável;Próximo relatório'].concat(sorted().map(x=>[x.id,x.aia,x.u,x.proc,x.ano,x.tcra,br(x.dtcra),x.prop,x.cod,x.mun,x.o,x.c,x.area==null?'':String(x.area).replace('.',','),x.mudas??'',x.s,x.p,br(nxt(x))].map(q).join(';'))).join('\n');
+ const t=['ID;AIA;Unidade;Processo;Ano;TCRA;Data TCRA;Propriedade;Código;Município;Órgão;Compromisso;Área (ha);Mudas;Situação;Tipo de TCRA;Próximo prazo;Observações'].concat(sorted().map(x=>[x.id,x.aia,x.u,x.proc,x.ano,x.tcra,br(x.dtcra),x.prop,x.cod,x.mun,x.o,x.c,x.area==null?'':String(x.area).replace('.',','),x.mudas??'',x.s,x.p,br(nxt(x)),x.obs].map(q).join(';'))).join('\n');
  try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado – cole no Excel'}catch(err){e.target.textContent='Não foi possível copiar'}setTimeout(()=>e.target.textContent='Copiar tabela (CSV)',2500)});
 
 const LOGO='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';
@@ -553,15 +556,15 @@ const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark
 try{const t=localStorage.getItem('painelTCRATema');if(t)setT(t);else tb.textContent=isDark()?'Tema claro':'Tema escuro'}catch(e){}
 tb.addEventListener('click',()=>setT(isDark()?'light':'dark'));
 const TS=[['#tabs','visao','Cinco páginas','Use os botões coloridos: Visão geral, Destaques do mês, Agenda de entregas, Por propriedade e Lista completa.'],
- ['.fb','visao','Filtros','Escolha unidade, situação, órgão, compromisso, responsável, município ou ano. Os filtros valem para todas as páginas.'],
+ ['.fb','visao','Filtros','Escolha unidade, situação, órgão, compromisso, tipo de TCRA, município ou ano. Os filtros valem para todas as páginas.'],
  ['#kp','visao','Números principais','Clique num cartão: atrasados e "vencem em 60 dias" abrem a agenda; os outros viram filtro.'],
  ['#cV','visao','Vencimentos por mês','Cada coluna é um mês; a vermelha junta o que já venceu. Clique para ver os relatórios na agenda.'],
  ['.mh','destaques','Destaques do mês','Escolha o mês aqui (dá para ver também os próximos 12 meses). A página mostra os prazos do mês, o que foi entregue, os TCRAs firmados, as notificações e os novos autos.'],
  ['#mini','destaques','Resumo do mês','Clique num quadrado para descer até a lista correspondente.'],
- ['#bk','agenda','Agenda de entregas','Escolha o grupo: atrasados, vencem em 30 ou 60 dias, todos os pendentes ou entregues.'],
- ['#tB','agenda','Gerar relatório','Em cada relatório pendente, o botão Gerar relatório baixa um Word com os dados das listas já preenchidos, no modelo do órgão e do compromisso.'],
+ ['#bk','agenda','Agenda de entregas','Escolha o grupo: atrasados, vencem em 30 ou 60 dias, todos os pendentes ou entregues. Quando as Observações da planilha dizem que o relatório foi protocolado, entregue ou enviado, o prazo conta como entregue.'],
+ ['#tB','agenda','Gerar relatório','Em cada relatório pendente, o botão Gerar relatório baixa um Word com os dados da planilha já preenchidos, no modelo do órgão e do compromisso.'],
  ['#pp','propriedades','Por propriedade','Cada fazenda com seus processos, área e próximo prazo. Bordas vermelhas têm relatório atrasado.'],
- ['#tL','lista','Lista completa','Clique no AIA para abrir o processo no SharePoint. Clique no título da coluna para ordenar.']];
+ ['#tL','lista','Lista completa','Abrir leva à pasta da planilha de TCRA no site de Meio Ambiente. Clique no título da coluna para ordenar.']];
 let ti=0;const tov=document.getElementById('tov'),thl=document.getElementById('thl'),tcd=tov.querySelector('.tcd');
 function tPos(){const el=document.querySelector(TS[ti][0]);if(!el)return;const r=el.getBoundingClientRect(),pd=6;Object.assign(thl.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+pd*2+'px',height:Math.min(r.height,innerHeight*.6)+pd*2+'px'});const ch=tcd.offsetHeight,below=r.top+Math.min(r.height,innerHeight*.6)+18;tcd.style.top=(below+ch<innerHeight?below:Math.max(12,r.top-ch-18))+'px';tcd.style.left=Math.max(12,Math.min(r.left,innerWidth-tcd.offsetWidth-12))+'px'}
 function tGo(i){ti=i;const [s,v,h,x]=TS[i];if(st.view!==v)location.hash=v;document.getElementById('tSt').textContent=`Passo ${i+1} de ${TS.length}`;document.getElementById('tTi').textContent=h;document.getElementById('tTx').textContent=x;document.getElementById('tB').disabled=!i;document.getElementById('tN').textContent=i===TS.length-1?'Concluir':'Próximo';if(s==='.fb'&&innerWidth<=760)document.getElementById('fr').classList.remove('hide');setTimeout(()=>{const el=document.querySelector(s);if(el){const r=el.getBoundingClientRect();scrollBy({top:r.top-innerHeight*.25,behavior:'instant'})}tPos()},80)}
@@ -579,7 +582,7 @@ function upd(){st.page=0;save();drawOpts();chips();render()}
 function route(){const h=location.hash.slice(1);st.view=['visao','destaques','agenda','propriedades','lista'].includes(h)?h:'visao';render()}
 addEventListener('hashchange',()=>{route();if(!tov.classList.contains('on'))document.getElementById('tabs').scrollIntoView({block:'start'})});
 const nt=document.getElementById('nt');document.getElementById('chips').innerHTML='<span class="cnt">Carregando…</span>';
-carregar().then(()=>{const c=CARGA?new Date(CARGA):null;nt.textContent=`Dados das listas TCRA - Processos e TCRA - Relatórios: ${P.length} processos e ${R.length} relatórios, copiados em ${c?c.toLocaleDateString('pt-BR')+' às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}. A cópia é atualizada todo dia de manhã.`;drawOpts();chips();route()})
+carregar().then(()=>{const c=CARGA?new Date(CARGA):null;nt.textContent=`Dados da planilha de TCRA (aba TCRA), por enquanto só JB: ${P.length} TCRAs e ${R.filter(r=>!r.ok).length} prazos em aberto, copiados em ${c?c.toLocaleDateString('pt-BR')+' às '+c.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}. A cópia é atualizada todo dia de manhã.`;drawOpts();chips();route()})
  .catch(e=>{nt.textContent='Não foi possível carregar os dados ('+e.message+'). Tente recarregar a página.';document.getElementById('chips').innerHTML='<span class="al">Sem dados</span>'});
 let seen=0;try{seen=localStorage.getItem('painelTCRAGuia')}catch(e){}if(!seen)setTimeout(tOpen,800);
 }
